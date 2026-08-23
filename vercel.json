@@ -1,0 +1,13 @@
+{
+  "redirects": [
+    { "source": "/", "destination": "/en/index.html", "permanent": false },
+    { "source": "/index.html", "destination": "/en/index.html", "permanent": false },
+    { "source": "/about.html", "destination": "/en/about.html", "permanent": false },
+    { "source": "/contact.html", "destination": "/en/contact.html", "permanent": false },
+    { "source": "/case-bookmaker.html", "destination": "/en/case-bookmaker.html", "permanent": false },
+    { "source": "/case-rg.html", "destination": "/en/case-rg.html", "permanent": false },
+    { "source": "/en", "destination": "/en/index.html", "permanent": false },
+    { "source": "/ru", "destination": "/ru/index.html", "permanent": false },
+    { "source": "/ua", "destination": "/ua/index.html", "permanent": false }
+  ]
+}

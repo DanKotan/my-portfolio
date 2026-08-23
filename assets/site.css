@@ -1,0 +1,1150 @@
+/* =========================================================================
+   site.css — new styles for pages/sections that don't exist in the donor
+   snapshot (case studies, About, Contact, metrics, image layouts).
+   Built on the donor's own tokens: dark navy background (#02040e), white
+   text at 0.95/0.6/0.4 opacity steps, #0c8ce9 corner-dot accent border,
+   #D18729 selection accent, ABC Diatype Regular/Medium type family.
+   Reuses donor classes (.framer-GJKJH, .framer-9s8b2g, .framer-7y0ez8 etc.)
+   wherever the same visual pattern applies instead of redefining them.
+   ========================================================================= */
+
+:root {
+  --c-bg: #02040e;
+  --c-text: rgba(255, 255, 255, 0.95);
+  --c-text-muted: rgba(255, 255, 255, 0.62);
+  --c-text-dim: rgba(255, 255, 255, 0.4);
+  --c-border: rgba(255, 255, 255, 0.12);
+  --c-border-soft: rgba(255, 255, 255, 0.08);
+  --c-accent-border: #0c8ce9;
+  --c-accent: #d18729;
+  --c-positive: #8bd17c;
+  --c-panel: rgba(255, 255, 255, 0.035);
+  --font-body: "ABC Diatype Regular", "ABC Diatype Regular Placeholder", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-medium: "ABC Diatype Medium", "ABC Diatype Medium Placeholder", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.site-page {
+  font-family: var(--font-body);
+  color: var(--c-text);
+  min-height: 100vh;
+}
+
+.site-page a {
+  color: inherit;
+}
+
+/* ---- page shell / content container (reuses donor's 1200px rhythm) ---- */
+.page-shell {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 168px 64px 120px;
+  display: flex;
+  flex-direction: column;
+  gap: 96px;
+  position: relative;
+  z-index: 2;
+}
+
+@media (max-width: 809.98px) {
+  .page-shell {
+    padding: 140px 20px 80px;
+    gap: 64px;
+  }
+}
+
+/* ---- back-to-work pill (case pages) ---- */
+.back-to-work {
+  position: fixed;
+  top: 24px;
+  left: 24px;
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px 10px 12px;
+  border-radius: 100px;
+  background: rgb(10, 12, 21);
+  border: 1px solid var(--c-border-soft);
+  box-shadow: rgba(0, 0, 0, 0.35) 0px 10px 30px -8px;
+  font-family: var(--font-medium);
+  font-size: 13px;
+  letter-spacing: -0.02em;
+  color: var(--c-text);
+  text-decoration: none;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, opacity 0.25s ease;
+}
+.back-to-work:hover {
+  transform: translateX(-3px);
+  border-color: var(--c-accent-border);
+}
+.back-to-work svg { display: block; flex: none; }
+
+@media (max-width: 809.98px) {
+  .back-to-work { top: 16px; left: 16px; padding: 8px 14px 8px 10px; font-size: 12px; }
+}
+
+/* ---- case header ---- */
+.case-kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-medium);
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  color: var(--c-text-dim);
+  text-transform: uppercase;
+  margin: 0 0 20px;
+}
+.case-kicker span.n { color: var(--c-accent); }
+
+.case-header { padding: 0; }
+.case-header h1 {
+  font-family: var(--font-medium);
+  /* matches the real whepworth.co hero headline exactly: 56px / -0.03em / 1.15 */
+  font-size: clamp(32px, 5.2vw, 56px);
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  margin: 0 0 14px;
+}
+.case-header .case-subtitle {
+  font-size: clamp(17px, 2vw, 19px);
+  letter-spacing: -0.01em;
+  color: #BFC0C3;
+  line-height: 1.5;
+  max-width: 62ch;
+  margin: 0;
+}
+.case-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
+}
+.case-meta span {
+  font-family: var(--font-medium);
+  font-size: 12px;
+  color: var(--c-text-muted);
+  border: 1px solid var(--c-border);
+  border-radius: 100px;
+  padding: 6px 14px;
+}
+
+/* ---- generic section ---- */
+.section-label {
+  font-family: var(--font-medium);
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--c-accent);
+  margin: 0 0 18px;
+}
+.case-section h2 {
+  font-family: var(--font-medium);
+  /* matches the real whepworth.co work-card heading exactly: 32px / -0.02em / 120% */
+  font-size: clamp(22px, 3vw, 32px);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin: 0 0 20px;
+}
+.case-section h3 {
+  font-family: var(--font-medium);
+  font-size: clamp(19px, 2.2vw, 23px);
+  letter-spacing: -0.015em;
+  margin: 40px 0 20px;
+}
+.case-section p {
+  font-size: 19px;
+  letter-spacing: -0.01em;
+  line-height: 1.65;
+  color: #BFC0C3;
+  max-width: 76ch;
+  /* no bottom margin: consecutive paragraphs in a research/design list sit
+     flush against each other, separated only by line-height, not a gap. */
+  margin: 0;
+}
+.case-section p strong { color: var(--c-text); font-family: var(--font-medium); font-weight: 500; }
+
+/* ---- summary intro paragraph: same size/color as the rest of the case-study body copy ---- */
+.case-summary p {
+  font-size: 19px;
+  letter-spacing: -0.01em;
+  line-height: 1.65;
+  color: #BFC0C3;
+  max-width: 74ch;
+  /* kill the browser default paragraph margin — same flush-stacking rule
+     as .case-section p above, for the same reason. */
+  margin: 0;
+}
+
+/* ---- key metrics grid (3 per row / 2 rows on desktop for 6 metrics) ---- */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--c-border);
+  border: 1px solid var(--c-border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+@media (max-width: 900px) {
+  .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+  .metrics-grid { grid-template-columns: 1fr; }
+}
+@media (min-width: 901px) {
+  /* 4 metrics read cleaner as a 2x2 block than as 3-then-1 on desktop. */
+  .metrics-grid--compact { grid-template-columns: repeat(2, 1fr); }
+}
+.metric-tile {
+  background: var(--c-bg);
+  padding: 24px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.metric-label {
+  font-size: 13px;
+  color: var(--c-text-muted);
+  line-height: 1.4;
+  min-height: 36px;
+}
+.metric-values {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-family: var(--font-medium);
+}
+.metric-before {
+  font-size: 15px;
+  color: var(--c-text-dim);
+  text-decoration: line-through;
+  text-decoration-color: rgba(255, 255, 255, 0.25);
+}
+.metric-after {
+  font-size: 24px;
+  color: var(--c-text);
+  letter-spacing: -0.02em;
+}
+.metric-delta {
+  font-family: var(--font-medium);
+  font-size: 13px;
+  color: var(--c-positive);
+  background: rgba(139, 209, 124, 0.12);
+  border: 1px solid rgba(139, 209, 124, 0.3);
+  border-radius: 100px;
+  padding: 3px 10px;
+  width: fit-content;
+}
+
+/* ---- principles grid ---- */
+.principles-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+.principle-card {
+  border: 1px solid var(--c-border);
+  border-radius: 12px;
+  padding: 22px 22px 20px;
+  background: var(--c-panel);
+}
+.principle-card .q {
+  font-family: var(--font-medium);
+  color: var(--c-accent-border);
+  font-size: 22px;
+  line-height: 1;
+  margin-bottom: 10px;
+  display: block;
+}
+.principle-card h4 {
+  font-family: var(--font-medium);
+  font-size: 16px;
+  margin: 0 0 8px;
+  letter-spacing: -0.01em;
+}
+.principle-card p {
+  font-size: 14px;
+  color: #BFC0C3;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ---- key-page flow blocks ----
+   No divider rule between items — the donor site relies on generous
+   whitespace rather than border lines for section separation, and a
+   border-top here previously misfired (it never matched :first-child,
+   since the section-label/h2 always precede the first flow-block, so a
+   stray line rendered right under "Key Pages & Elements" on every case
+   page). Plain margin-top spacing avoids that class of bug entirely. */
+.flow-block {
+  margin-top: 86px;
+}
+/* The section-label paragraph, not the flow-block itself, is the section's
+   actual first child, so a bare .flow-block:first-child rule never matches
+   (same trap the comment above warns about) — this sibling selector is what
+   actually resets the gap for the flow-block right after the "04." label,
+   leaving just the label's own 18px margin instead of a full block gap. */
+.section-label + .flow-block {
+  margin-top: 0;
+}
+@media (min-width: 810px) {
+  /* Desktop blocks felt cramped between one flow-block's cards and the next
+     block's heading/image (proximity read as "same group" when it wasn't) —
+     extra breathing room here, desktop only; mobile's margin-top above
+     covers the equivalent mobile increase. */
+  .flow-block {
+    margin-top: 136px;
+  }
+}
+.flow-block h3 {
+  font-family: var(--font-medium);
+  /* reuses the reference-calibrated size from .case-section h2 above
+     (32px / -0.02em / 120%, matches the real whepworth.co heading weight)
+     now that the flow-block title is the section's only heading. */
+  font-size: clamp(22px, 3vw, 32px);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin: 0 0 20px;
+}
+.flow-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  margin-top: 18px;
+}
+@media (max-width: 809.98px) {
+  .flow-grid { grid-template-columns: 1fr; gap: 20px; }
+}
+.flow-card {
+  border-radius: 14px;
+  padding: 22px 24px;
+  /* visibly dark card fill (not the barely-there --c-panel used elsewhere) —
+     matches the boxed, filled text blocks on the reference case study.
+     No stroke: the fill alone defines the card. */
+  background: rgba(255, 255, 255, 0.06);
+}
+.flow-card .flow-card-label {
+  font-family: var(--font-medium);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin: 0 0 10px;
+}
+.flow-card.challenge .flow-card-label { color: #e8a35c; }
+.flow-card.solution .flow-card-label { color: var(--c-positive); }
+.flow-card p { font-family: var(--font-body); font-size: 16px; line-height: 1.6; color: #FFFFFFCC; margin: 0; }
+
+/* ---- image layouts ---- */
+.shot { margin: 0; }
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid var(--c-border);
+  background: var(--c-panel);
+}
+.shot figcaption {
+  margin-top: 10px;
+  font-size: 12.5px;
+  color: var(--c-text-dim);
+  font-family: var(--font-body);
+}
+
+/* Asymmetric pair: both screenshots share the SAME rendered height, each
+   sized to its own natural aspect ratio — a narrow/portrait shot renders
+   narrow, a wide/landscape shot renders wide, side by side. A fixed 1fr/1fr
+   grid (the old approach) forced equal *widths* instead, which stretched or
+   letterboxed whichever image wasn't 1:1 with its column. */
+.shot-pair {
+  display: flex;
+  align-items: stretch;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.shot-pair .shot {
+  flex: 0 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.shot-pair .shot img {
+  width: auto;
+  height: clamp(220px, 34vw, 440px);
+  max-width: 100%;
+  object-fit: contain;
+}
+@media (max-width: 809.98px) {
+  .shot-pair { flex-direction: column; }
+  .shot-pair .shot img { width: 100%; height: auto; }
+}
+
+.shot-mobile-row {
+  display: grid;
+  /* 4 device screens in one row on desktop, 2x2 on mobile — same 810px
+     breakpoint used everywhere else on the site (.flow-grid, .flow-block). */
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+.shot-mobile-row .shot img { aspect-ratio: 375 / 812; object-fit: cover; object-position: top; }
+@media (max-width: 809.98px) {
+  .shot-mobile-row { grid-template-columns: 1fr 1fr; gap: 8px; }
+}
+
+.gif-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+}
+.gif-grid .shot img { aspect-ratio: 1 / 1; object-fit: cover; }
+@media (max-width: 809.98px) {
+  .gif-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+}
+
+/* ---- screenshot lightbox (mobile only) — tap a .shot img (outside
+   .gif-grid) to view it enlarged: full width for landscape screenshots,
+   full screen for portrait/mobile screenshots. Built + gated in JS
+   (interactions.js); markup is injected at runtime only on pages that
+   have at least one qualifying image. ---- */
+.shot-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+.shot-lightbox.is-open { display: flex; }
+.shot-lightbox-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(2, 4, 14, 0.94);
+}
+.shot-lightbox-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 2;
+  width: 40px;
+  height: 40px;
+  border-radius: 100px;
+  border: 1px solid var(--c-border-soft);
+  background: rgb(10, 12, 21);
+  color: var(--c-text);
+  font-family: var(--font-body);
+  font-size: 22px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
+}
+.shot-lightbox-img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  border-radius: 0;
+}
+.shot-lightbox.is-wide .shot-lightbox-img {
+  width: 100%;
+  height: auto;
+  max-height: 100vh;
+  object-fit: contain;
+}
+.shot-lightbox.is-tall .shot-lightbox-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+@media (min-width: 810px) {
+  .shot-lightbox { display: none !important; }
+}
+
+/* ---- next case CTA (footer) ---- */
+.next-case {
+  padding: 48px 40px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+.next-case .section-label { margin: 0; }
+.next-case h2 {
+  font-family: var(--font-medium);
+  font-size: clamp(26px, 4vw, 40px);
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+.next-case a.next-case-link {
+  text-decoration: none;
+  color: var(--c-text);
+  transition: opacity 0.2s ease;
+}
+.next-case a.next-case-link:hover { opacity: 0.7; }
+.next-case .arrow { display: inline-block; margin-left: 10px; transition: transform 0.25s cubic-bezier(0.16,1,0.3,1); }
+.next-case a.next-case-link:hover .arrow { transform: translateX(6px); }
+
+/* ---- generic footer ---- */
+.site-footer {
+  border-top: 1px solid var(--c-border);
+  padding-top: 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 13px;
+  color: var(--c-text-dim);
+}
+.site-footer a { color: var(--c-text-muted); text-decoration: none; }
+.site-footer a:hover { color: var(--c-text); }
+
+/* ---- About page ---- */
+.about-lede p {
+  font-size: clamp(20px, 2.6vw, 28px);
+  line-height: 1.5;
+  font-family: var(--font-medium);
+  letter-spacing: -0.01em;
+  color: var(--c-text);
+  max-width: 26ch;
+  margin: 0 0 20px;
+}
+.about-body p {
+  font-size: 16.5px;
+  line-height: 1.75;
+  color: var(--c-text-muted);
+  max-width: 68ch;
+  margin: 0 0 16px;
+}
+.timeline { display: flex; flex-direction: column; }
+.timeline-item {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 24px;
+  padding: 22px 0;
+  border-top: 1px solid var(--c-border);
+}
+.timeline-item:first-child { border-top: 1px solid var(--c-border); }
+.timeline-item .role-period {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--c-text-dim);
+}
+.timeline-item .role-title { font-family: var(--font-medium); font-size: 17px; margin: 0 0 6px; letter-spacing: -0.01em; }
+.timeline-item .role-desc { font-size: 14.5px; color: #BFC0C3; line-height: 1.6; margin: 0; }
+@media (max-width: 620px) {
+  .timeline-item { grid-template-columns: 1fr; gap: 6px; }
+}
+
+/* ---- Contact page ---- */
+.contact-lede {
+  font-family: var(--font-medium);
+  font-size: clamp(28px, 5vw, 48px);
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  max-width: 18ch;
+  margin: 0 0 8px;
+}
+.contact-links { display: flex; flex-direction: column; margin-top: 20px; }
+.contact-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 26px 4px;
+  border-top: 1px solid var(--c-border);
+  text-decoration: none;
+  color: var(--c-text);
+  font-family: var(--font-medium);
+  font-size: clamp(20px, 3vw, 30px);
+  letter-spacing: -0.02em;
+  transition: padding-left 0.3s cubic-bezier(0.16,1,0.3,1), color 0.3s ease;
+}
+.contact-links .contact-link:last-child { border-bottom: 1px solid var(--c-border); }
+.contact-link:hover { padding-left: 14px; color: var(--c-accent); }
+.contact-link .arrow { font-family: var(--font-body); font-size: 16px; color: var(--c-text-dim); }
+.contact-note { font-size: 13px; color: var(--c-text-dim); margin-top: 24px; max-width: 60ch; line-height: 1.6; }
+
+/* ---- work-card title, explicit left-alignment ----
+   Both work cards (Bookmaker-Ratings.ru / RG.org) share this exact donor
+   class and measured pixel-identical in testing, but pin it explicitly so
+   nothing upstream can ever nudge one card's title out of line with the
+   other's. */
+.framer-hxviux { text-align: left; margin: 0; }
+
+/* ---- reveal-on-scroll ---- */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1); }
+.reveal.is-visible { opacity: 1; transform: translateY(0); }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+/* ---- index.html: two work cards (reuses donor .framer-9s8b2g / hero-image treatment) ---- */
+.work-grid-simple {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  width: 100%;
+}
+@media (max-width: 809.98px) {
+  .work-grid-simple { grid-template-columns: 1fr; }
+}
+.work-card-simple {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--c-border);
+  background: var(--c-panel);
+  transition: transform 0.35s cubic-bezier(0.16,1,0.3,1), border-color 0.35s ease;
+}
+.work-card-simple:hover { transform: translateY(-4px); border-color: var(--c-accent-border); }
+.work-card-simple .thumb { aspect-ratio: 1.63; overflow: hidden; }
+.work-card-simple .thumb img { width: 100%; height: 100%; object-fit: contain; display: block; background: var(--c-panel); transition: transform 0.5s cubic-bezier(0.16,1,0.3,1); }
+.work-card-simple:hover .thumb img { transform: scale(1.03); }
+.work-card-simple .work-card-body { padding: 22px 24px 26px; }
+.work-card-simple h3 { font-family: var(--font-medium); font-size: 22px; letter-spacing: -0.02em; margin: 0 0 8px; }
+.work-card-simple p { font-size: 14.5px; color: var(--c-text-muted); line-height: 1.55; margin: 0; }
+
+/* =========================================================================
+   Mobile nav — burger toggle (replaces the 4-item pill under 810px, matching
+   whepworth.co's real mobile pattern: a single "Menu" pill that expands into
+   a dropdown panel, instead of squeezing all four links into one row).
+   ========================================================================= */
+.mobile-nav-toggle,
+.mobile-nav-panel {
+  display: none;
+}
+@media (max-width: 809.98px) {
+  .framer-UyWZS { display: none !important; }
+  /* The donor's draggable hero (.framer-1198dcn) also carries z-index:10 and
+     sits later in the DOM, so on an equal-z-index tie it paints above the nav
+     container and swallows clicks on the dropdown panel below the toggle
+     button. Push the whole nav container above that tie. */
+  .framer-xknicd-container { z-index: 1000 !important; }
+  .mobile-nav-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: rgb(10, 12, 21);
+    border-radius: 100px;
+    box-shadow: rgba(0, 0, 0, 0.125) 0px 0.602187px 1.80656px -0.833333px, rgba(0, 0, 0, 0.125) 0px 2.28853px 6.8656px -1.66667px, rgba(0, 0, 0, 0.125) 0px 10px 30px -2.5px, rgba(0, 0, 0, 0.173) 0px 0.482901px 0.386321px -1.875px, rgba(0, 0, 0, 0.063) 0px 4px 3.2px -3.75px;
+    padding: 10px 12px 10px 16px;
+    cursor: pointer;
+    font-family: var(--font-body);
+    font-size: 14px;
+    letter-spacing: -0.01em;
+    color: var(--c-text);
+    user-select: none;
+  }
+  .mobile-nav-burger {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    width: 18px;
+  }
+  .mobile-nav-burger span {
+    display: block;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--c-text);
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+  }
+  .mobile-nav-toggle[aria-expanded="true"] .mobile-nav-burger span:first-child { transform: translateY(3px) rotate(45deg); }
+  .mobile-nav-toggle[aria-expanded="true"] .mobile-nav-burger span:last-child { transform: translateY(-3px) rotate(-45deg); }
+  .mobile-nav-panel {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 50%;
+    min-width: 200px;
+    background: rgb(10, 12, 21);
+    border: 1px solid var(--c-border-soft);
+    border-radius: 16px;
+    padding: 8px;
+    box-shadow: 0 24px 48px -16px rgba(0, 0, 0, 0.55);
+    opacity: 0;
+    transform: translateX(-50%) translateY(-6px);
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .mobile-nav-panel.is-open {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+    pointer-events: auto;
+  }
+  .mobile-nav-panel a.mobile-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-family: var(--font-body);
+    font-size: 15px;
+    color: var(--c-text-muted);
+    text-decoration: none;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+  .mobile-nav-panel a.mobile-nav-link:hover { background: rgba(255, 255, 255, 0.05); color: var(--c-text); }
+  .mobile-nav-panel a.mobile-nav-link .mobile-nav-num {
+    width: 18px;
+    height: 18px;
+    flex: none;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-medium);
+    font-size: 9px;
+    color: var(--c-text-dim);
+  }
+  .mobile-nav-panel a.mobile-nav-link.is-active { color: var(--c-text); background: rgba(255, 255, 255, 0.06); }
+  .mobile-nav-panel a.mobile-nav-link.is-active .mobile-nav-num { border-color: var(--c-accent-border); color: var(--c-text); }
+}
+
+/* =========================================================================
+   Mobile hero heading — the donor snapshot only captured ONE breakpoint's
+   inline font-size (56px) on the <p>, so without an override it rendered at
+   full desktop size on phones too (7+ wrapped lines, badly oversized). This
+   matches the scale actually used on whepworth.co's own mobile hero.
+   The bold lead-in ("Product Designer (UI/UX).") lives in its own nested
+   <span class="framer-text">, which computes its own font-size from the
+   --framer-font-size custom property rather than inheriting the <p>'s
+   resolved size — so without this second rule it stayed stuck at the full
+   56px even after the line above shrank the rest of the sentence, making
+   just that phrase look oversized relative to its neighbors. */
+@media (max-width: 809.98px) {
+  .framer-zbilbg p { font-size: clamp(26px, 8vw, 34px) !important; line-height: 1.15em !important; }
+  .framer-zbilbg p span.framer-text { font-size: inherit !important; }
+}
+
+/* =========================================================================
+   Homepage work cards — mobile layout fix + desktop hover polish.
+   The donor's captured markup only ships ONE responsive variant (row layout:
+   text column + image side by side), so without an override the mobile card
+   text and image fought for the same row and overlapped/overflowed. Stack
+   Title -> Description -> Image, full width, matching whepworth.co's own
+   mobile card pattern.
+   ========================================================================= */
+@media (max-width: 809.98px) {
+  .framer-gcn12 .framer-1hzte7k {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 14px !important;
+  }
+  .framer-gcn12 .framer-jqrf88 {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    width: 100% !important;
+    flex: none !important;
+    gap: 4px !important;
+  }
+  .framer-gcn12 .framer-hxviux { order: 0 !important; flex: none !important; width: 100% !important; }
+  .framer-gcn12 .framer-12aau { order: 1 !important; flex: none !important; width: 100% !important; }
+  .framer-gcn12 .framer-hxviux h2 { font-size: 15px !important; }
+  .framer-gcn12 .framer-12aau h2 { font-size: 21px !important; line-height: 1.3 !important; }
+  .framer-gcn12 .framer-p1mozt {
+    width: 100% !important;
+    padding: 0 !important;
+    height: auto !important;
+    aspect-ratio: 1.63033;
+  }
+  .framer-gcn12 .framer-1tw9f08 { height: auto !important; }
+  .framer-gcn12 .framer-1xvo8d0 { min-height: 0 !important; width: 100% !important; }
+}
+
+/* Desktop hover: an arrow reveals before the small Title text and the hero
+   screenshot scales up slightly — matches whepworth.co's own homepage card
+   hover behaviour. The image is set to object-fit:cover (see _card_block.html)
+   so it fills its frame edge-to-edge with no gap against the backdrop panel,
+   cropping instead of leaving a seam if the aspect ratio doesn't match. */
+.framer-gcn12 .framer-1tw9f08 { overflow: hidden; border-radius: inherit; }
+/* Force single-line titles/descriptions regardless of font-fallback width
+   variance (a substitute font can be wider than the loaded ABC Diatype and
+   wrap where the real font wouldn't) — belt-and-suspenders fix. */
+@media (min-width: 810px) {
+  .framer-gcn12 .framer-hxviux h2 { font-size: 24px !important; white-space: nowrap; }
+  .framer-gcn12 .framer-12aau h2 { white-space: nowrap; }
+}
+/* Hover-reveal arrow is desktop-only: touch devices have no hover, and the
+   pseudo-element's margin-right reserved a small gap before the title even
+   while invisible, nudging "Bookmaker-Ratings.ru" / "RG.org" off the left
+   edge on mobile. Scoping the whole thing to >=810px removes that reserved
+   space entirely on mobile instead of just hiding it. */
+@media (min-width: 810px) {
+  .framer-gcn12 .framer-hxviux h2::before {
+    content: "\2192";
+    display: inline-block;
+    margin-right: 8px;
+    opacity: 0;
+    transform: translateX(-8px);
+    transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .framer-gcn12:hover .framer-hxviux h2::before,
+  .framer-gcn12:focus-visible .framer-hxviux h2::before {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+.framer-gcn12 .framer-1tw9f08 img {
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.framer-gcn12:hover .framer-1tw9f08 img,
+.framer-gcn12:focus-visible .framer-1tw9f08 img {
+  transform: scale(1.03);
+}
+
+/* =========================================================================
+   Contact page — icon tiles (replaces the old link-list). Mirrors the real
+   whepworth.co/contact pattern the user supplied: a square tile per channel,
+   corner "Dot" decorations (same device as the homepage hero — border color
+   #0c8ce9, white 13px squares), icon centered, and a text label that reveals
+   on hover. Two tiles per row, a third tile centers on the row below — same
+   shape on mobile, just narrower.
+   ========================================================================= */
+.contact-icons-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(140px, 200px));
+  gap: 28px;
+  justify-content: center;
+  margin-top: 56px;
+}
+.contact-icon-tile {
+  position: relative;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--c-accent-border);
+  border-radius: 4px;
+  background: rgba(12, 140, 233, 0.03);
+  text-decoration: none;
+  overflow: hidden;
+  transition: background 0.3s ease;
+}
+.contact-icon-tile:hover,
+.contact-icon-tile:focus-visible { background: rgba(12, 140, 233, 0.08); }
+.contact-icon-tile:nth-child(3) {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: 100%;
+  max-width: 200px;
+}
+.tile-dot {
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  background: #fff;
+  border: 1px solid var(--c-accent-border);
+  z-index: 1;
+}
+.tile-dot-tl { top: -6px; left: -6px; }
+.tile-dot-tr { top: -6px; right: -6px; }
+.tile-dot-bl { bottom: -6px; left: -6px; }
+.tile-dot-br { bottom: -6px; right: -6px; }
+.tile-icon {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--c-text-muted);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s ease;
+}
+.tile-icon svg { width: 100%; height: 100%; display: block; }
+.contact-icon-tile:hover .tile-icon,
+.contact-icon-tile:focus-visible .tile-icon { transform: translateY(-12px); color: var(--c-text); }
+.tile-label {
+  position: absolute;
+  left: 50%;
+  bottom: 20%;
+  transform: translate(-50%, 8px);
+  opacity: 0;
+  font-family: var(--font-body);
+  font-size: 14px;
+  letter-spacing: -0.01em;
+  color: var(--c-text);
+  white-space: nowrap;
+  transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.contact-icon-tile:hover .tile-label,
+.contact-icon-tile:focus-visible .tile-label { opacity: 1; transform: translate(-50%, 0); }
+@media (max-width: 809.98px) {
+  .contact-icons-grid {
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 320px;
+    margin: 40px auto 0;
+    gap: 16px;
+  }
+}
+
+/* =========================================================================
+   Showreel preview card — sits in the top-left of the hero on index.html,
+   clear of the "Daniel" tag + headline (per the placement reference).
+   Ambient glow (still pulses) + a STATIC tilted conic-gradient frame (no
+   longer spinning — was spinning in an earlier round, now fixed at a set
+   angle per feedback), opening a half-screen modal player on click. Not
+   part of the donor snapshot.
+   ========================================================================= */
+.framer-c2ve6b { position: relative; }
+@media (max-width: 809.98px) {
+  /* The donor sizes this hero block to a fixed 75vh and vertically centers
+     its content, which (now that the showreel card flows right after it
+     instead of overlapping it) leaves a large empty gap between the
+     headline and the card. Let it hug its own content on mobile instead. */
+  .framer-c2ve6b { height: auto !important; }
+  /* Push the "Daniel Bogdanov" tag well clear of the Menu toggle above it —
+     matches the generous breathing room the donor site itself gives this
+     spot (its own "Will Hepworth" tag sits well below the toggle, not
+     right under it). */
+  .framer-c2ve6b { margin-top: 160px; }
+}
+
+.showreel-card {
+  /* Mobile: sits in normal flow right after the hero heading, as a plain
+     block with even spacing above and below — its DOM position is already
+     right after .framer-c2ve6b, so this just lets it flow there. Desktop
+     tiers below switch back to absolute, attached to the heading's corner.
+     The donor's mobile breakpoint reorders hero children via flex `order`
+     (heading = order:1); without a matching order here the card (default
+     order:0) would render before the heading instead of after. */
+  position: relative;
+  order: 1;
+  /* The donor's mobile layout reorders .framer-m4fm4v (fixed background)
+     to paint after .framer-c2ve6b via flex `order`, which otherwise covers
+     anything in normal flow here and swallows clicks — needs an explicit
+     z-index on every breakpoint to reliably stay on top. */
+  z-index: 20;
+  width: 100%;
+  /* Same width:height ratio as the desktop card (232:138), scaled up to
+     full width, instead of a size derived from padding — a plain block
+     below the heading with normal spacing on both sides, no overlap. */
+  aspect-ratio: 232 / 138;
+  /* Extra bottom margin (was 32px both sides): the work-card list below
+     sits in normal flow right after this card with no gap of its own, so
+     this margin is the only breathing room between the video and the
+     first rating card — bump it up so they don't read as touching. */
+  margin: 32px 0 64px;
+  padding: 20px;
+  border-radius: 14px;
+  background: linear-gradient(160deg, #121b32 0%, #060911 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+  isolation: isolate;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.showreel-card:hover,
+.showreel-card:focus-visible { transform: translateY(-3px); outline: none; }
+
+/* Attached to the bottom-right corner of the hero heading, overlapping its
+   last line and hanging off past the edge — per the reference mock (card
+   connected to the heading block, not floating apart from it). The heading
+   re-centers with viewport width and shifts with viewport height (the hero
+   is a vh-based block), so left/top are expressed with calc() against vw/vh
+   rather than fixed px, keeping the card attached — and clear of the next
+   section below — across common desktop window sizes, not just one. Two
+   width tiers because the heading wraps to a taller/narrower shape below
+   1200px. */
+@media (min-width: 810px) and (max-width: 1199px) {
+  .showreel-card { position: absolute; margin: 0; left: calc((100vw - 563px) / 2 + 402.5px); top: calc(37.5vh + 93px); width: 232px; padding: 30px 22px; gap: 12px; }
+}
+@media (min-width: 1200px) {
+  .showreel-card { position: absolute; margin: 0; left: calc((100vw - 665px) / 2 + 517.5px); top: calc(37.5vh + 78.5px); width: 232px; padding: 30px 22px; gap: 12px; }
+}
+
+.showreel-glow {
+  position: absolute;
+  inset: -34px;
+  border-radius: inherit;
+  background: radial-gradient(circle, rgba(12, 140, 233, 0.5) 0%, rgba(12, 140, 233, 0) 70%);
+  filter: blur(22px);
+  z-index: -2;
+  animation: showreelPulse 3.5s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes showreelPulse {
+  0%, 100% { opacity: 0.5; transform: scale(0.94); }
+  50% { opacity: 0.9; transform: scale(1.05); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .showreel-glow { animation: none; }
+}
+
+/* Static frame — fixed, level (no rotation, no animation; was a spinning
+   ring in an earlier round, then tilted 9deg, feedback asked for 0deg —
+   straight and static). */
+.showreel-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  padding: 2px;
+  background: conic-gradient(from 0deg, #0c8ce9, #8fd8ff, #0c8ce9 45%, transparent 60%, #0c8ce9);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.showreel-play {
+  width: 28px;
+  height: 28px;
+  border-radius: 100px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  padding-left: 2px;
+}
+@media (min-width: 810px) {
+  .showreel-play { width: 34px; height: 34px; }
+}
+.showreel-label {
+  font-family: var(--font-medium);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: #fff;
+  text-transform: uppercase;
+}
+@media (min-width: 810px) {
+  .showreel-label { font-size: 12.5px; }
+}
+.showreel-label .dot { color: var(--c-accent-border); }
+
+.showreel-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+.showreel-modal.is-open { opacity: 1; pointer-events: auto; }
+.showreel-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(2, 4, 14, 0.82);
+  backdrop-filter: blur(6px);
+}
+.showreel-modal-panel {
+  position: relative;
+  width: min(50vw, 900px);
+  max-width: 92vw;
+  background: #000;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 40px 100px -20px rgba(0, 0, 0, 0.7);
+  overflow: hidden;
+  transform: scale(0.94);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.showreel-modal.is-open .showreel-modal-panel { transform: scale(1); }
+@media (max-width: 809.98px) {
+  .showreel-modal-panel { width: 92vw; }
+}
+.showreel-modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  width: 34px;
+  height: 34px;
+  border-radius: 100px;
+  background: rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.showreel-modal-video { width: 100%; }
+
+/* =========================================================================
+   Language switcher — EN / RU / UA. Desktop: fixed pill top-right, mirrors
+   the nav pill's own placement/visual language (same dark rounded-pill
+   treatment as .back-to-work / .mobile-nav-toggle). Mobile: folded into
+   the mobile-nav dropdown panel, below the 4 nav links, as a row of 3
+   buttons. Swap logic lives in interactions.js + assets/i18n.js.
+   ========================================================================= */
+.lang-switcher {
+  position: fixed;
+  top: 32px;
+  right: 32px;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 5px;
+  border-radius: 100px;
+  background: rgb(10, 12, 21);
+  border: 1px solid var(--c-border-soft);
+  box-shadow: rgba(0, 0, 0, 0.35) 0px 10px 30px -8px;
+}
+.lang-switcher-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  font-family: var(--font-medium);
+  font-size: 11.5px;
+  letter-spacing: 0.02em;
+  color: var(--c-text-dim);
+  padding: 7px 12px;
+  border-radius: 100px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.lang-switcher-btn:hover { color: var(--c-text); }
+.lang-switcher-btn.is-active {
+  background: var(--c-accent-border);
+  color: #fff;
+}
+@media (max-width: 809.98px) {
+  .lang-switcher--desktop { display: none; }
+}
+.lang-switcher--mobile {
+  position: static;
+  width: 100%;
+  margin-top: 8px;
+  padding: 14px 8px 8px;
+  border-radius: 0;
+  border: none;
+  border-top: 1px solid var(--c-border-soft);
+  background: none;
+  box-shadow: none;
+  justify-content: center;
+  gap: 6px;
+}
+.lang-switcher--mobile .lang-switcher-btn {
+  flex: 1;
+  text-align: center;
+  padding: 9px 0;
+  border: 1px solid var(--c-border-soft);
+}
+.lang-switcher--mobile .lang-switcher-btn.is-active { border-color: var(--c-accent-border); }
+@media (min-width: 810px) {
+  .lang-switcher--mobile { display: none; }
+}
