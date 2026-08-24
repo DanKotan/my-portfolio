@@ -52,6 +52,7 @@ en: {
   "case_common.solution_label": "Solution",
   "case_common.next_case_label": "Next case",
   "case_common.role_meta": "Product UI/UX Designer",
+  "case_common.design_system_label": "Design System",
 
   "index.hero": '<span style=--framer-text-color:var(--token-99855844-6dfb-47a3-bce4-7df352157739,rgb(255,255,255)) class=framer-text>Product Designer (UI/UX). </span>I like making experience that people remember. ',
   "index.card_bookmaker_desc": "Rebuilding ratings and trust for a betting aggregator",
@@ -150,6 +151,7 @@ ru: {
   "case_common.solution_label": "Решение",
   "case_common.next_case_label": "Следующий кейс",
   "case_common.role_meta": "Продакт-дизайнер UI/UX",
+  "case_common.design_system_label": "Дизайн Система",
 
   "index.hero": '<span style=--framer-text-color:var(--token-99855844-6dfb-47a3-bce4-7df352157739,rgb(255,255,255)) class=framer-text>Продакт-дизайнер (UI/UX). </span>Мне нравится создавать опыт, который запоминается. ',
   "index.card_bookmaker_desc": "Редизайн рейтингов и доверия для беттинг-агрегатора",
@@ -246,6 +248,7 @@ ua: {
   "case_common.solution_label": "Рішення",
   "case_common.next_case_label": "Наступний кейс",
   "case_common.role_meta": "Продакт-дизайнер UI/UX",
+  "case_common.design_system_label": "Дизайн Система",
 
   "index.hero": '<span style=--framer-text-color:var(--token-99855844-6dfb-47a3-bce4-7df352157739,rgb(255,255,255)) class=framer-text>Продакт-дизайнер (UI/UX). </span>Мені подобається створювати досвід, який запам’ятовується. ',
   "index.card_bookmaker_desc": "Редизайн рейтингів і довіри для беттинг-агрегатора",

@@ -100,13 +100,50 @@
 .case-kicker span.n { color: var(--c-accent); }
 
 .case-header { padding: 0; }
+
+/* ---- title row: h1 + Design System badge ---- */
+.case-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 0 0 14px;
+}
 .case-header h1 {
   font-family: var(--font-medium);
   /* matches the real whepworth.co hero headline exactly: 56px / -0.03em / 1.15 */
   font-size: clamp(32px, 5.2vw, 56px);
   letter-spacing: -0.03em;
   line-height: 1.15;
-  margin: 0 0 14px;
+  margin: 0;
+  min-width: 0;
+}
+
+/* ---- Design System badge: links out to the Figma design system file ---- */
+.design-system-badge {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  padding: 9px 20px;
+  border-radius: 100px;
+  background: var(--c-accent-border);
+  color: #fff;
+  font-family: var(--font-medium);
+  font-size: 14px;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+}
+.design-system-badge:hover {
+  transform: translateY(-2px);
+  opacity: 0.88;
+}
+
+@media (max-width: 809.98px) {
+  .case-title-row { gap: 10px; }
+  .design-system-badge { padding: 7px 16px; font-size: 12px; }
 }
 .case-header .case-subtitle {
   font-size: clamp(17px, 2vw, 19px);
