@@ -56,7 +56,7 @@ en: {
 
   "index.hero": '<span style=--framer-text-color:var(--token-99855844-6dfb-47a3-bce4-7df352157739,rgb(255,255,255)) class=framer-text>Product Designer (UI/UX). </span>I like making experience that people remember. ',
   "index.card_bookmaker_desc": "Rebuilding ratings and trust for a betting aggregator",
-  "index.card_rg_desc": "Sportsbook rankings built on Responsible Gambling trust",
+  "index.card_rg_desc": "A large sports news service",
 
   "about.lede": "I design interfaces for products where trust is the product itself: betting, ratings and comparison platforms where one confusing screen costs a user's confidence, not just a click.",
   "about.section_label": "01. Experience",
@@ -155,7 +155,7 @@ ru: {
 
   "index.hero": '<span style=--framer-text-color:var(--token-99855844-6dfb-47a3-bce4-7df352157739,rgb(255,255,255)) class=framer-text>Продакт-дизайнер (UI/UX). </span>Мне нравится создавать опыт, который запоминается. ',
   "index.card_bookmaker_desc": "Редизайн рейтингов и доверия для беттинг-агрегатора",
-  "index.card_rg_desc": "Рейтинги букмекеров на основе доверия Responsible Gambling",
+  "index.card_rg_desc": "Большой новостной спортивный сервис",
 
   "about.lede": "Я проектирую интерфейсы для продуктов, где доверие и есть продукт: беттинг, рейтинги и платформы сравнения, где один запутанный экран стоит пользователю доверия.",
   "about.section_label": "01. Опыт",
@@ -252,7 +252,7 @@ ua: {
 
   "index.hero": '<span style=--framer-text-color:var(--token-99855844-6dfb-47a3-bce4-7df352157739,rgb(255,255,255)) class=framer-text>Продакт-дизайнер (UI/UX). </span>Мені подобається створювати досвід, який запам’ятовується. ',
   "index.card_bookmaker_desc": "Редизайн рейтингів і довіри для беттинг-агрегатора",
-  "index.card_rg_desc": "Рейтинги букмекерів на основі довіри Responsible Gambling",
+  "index.card_rg_desc": "Великий спортивний новинний сервіс",
 
   "about.lede": "Я проєктую інтерфейси для продуктів, де сама довіра є продуктом: беттинг, рейтинги та порівняльні платформи, де один заплутаний екран коштує не кліка, а довіри користувача.",
   "about.section_label": "01. Досвід",

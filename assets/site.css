@@ -804,12 +804,16 @@
    so it fills its frame edge-to-edge with no gap against the backdrop panel,
    cropping instead of leaving a seam if the aspect ratio doesn't match. */
 .framer-gcn12 .framer-1tw9f08 { overflow: hidden; border-radius: inherit; }
-/* Force single-line titles/descriptions regardless of font-fallback width
-   variance (a substitute font can be wider than the loaded ABC Diatype and
-   wrap where the real font wouldn't) — belt-and-suspenders fix. */
+/* Force single-line titles regardless of font-fallback width variance (a
+   substitute font can be wider than the loaded ABC Diatype and wrap where
+   the real font wouldn't) — belt-and-suspenders fix.
+   The description is the opposite case: it's free-form copy that can run
+   longer than a single line (e.g. localized text), so instead of nowrap it
+   gets explicit wrapping + a safety break so long words/strings never get
+   clipped by the card edge. */
 @media (min-width: 810px) {
   .framer-gcn12 .framer-hxviux h2 { font-size: 24px !important; white-space: nowrap; }
-  .framer-gcn12 .framer-12aau h2 { white-space: nowrap; }
+  .framer-gcn12 .framer-12aau h2 { white-space: normal !important; overflow-wrap: break-word; word-break: break-word; }
 }
 /* Hover-reveal arrow is desktop-only: touch devices have no hover, and the
    pseudo-element's margin-right reserved a small gap before the title even
