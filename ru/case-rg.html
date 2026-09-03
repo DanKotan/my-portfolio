@@ -11,14 +11,125 @@
   gtag('config', 'G-QBJFB6J97Y');
 </script>
 <meta charset="utf-8">
-<title>RG.org | UX case study | Daniel</title>
+<title>RG.org | UX-кейс | Daniel</title>
 <meta name="viewport" content="width=device-width">
-<meta name="description" content="UX-система рейтингов букмекерских контор и бонусов с приоритетом Responsible Gambling для рынков США и Канады">
-<meta property="og:title" content="RG.org | UX case study | Daniel">
-<meta property="og:description" content="UX-система рейтингов букмекерских контор и бонусов с приоритетом Responsible Gambling для рынков США и Канады">
+<meta name="description" content="Платформа рейтингов и бонусов букмекеров США и Канады, устроенная так, чтобы коммерческие интересы и доверие игрока не приходилось приносить в жертву друг другу.">
+<meta property="og:title" content="RG.org | UX-кейс | Daniel">
+<meta property="og:description" content="Платформа рейтингов и бонусов букмекеров США и Канады, устроенная так, чтобы коммерческие интересы и доверие игрока не приходилось приносить в жертву друг другу.">
 <link rel="stylesheet" href="../assets/fonts.css">
 <link rel="stylesheet" href="../assets/framer.css">
 <link rel="stylesheet" href="../assets/site.css">
+<style>
+
+/* =========================================================================
+   Page-specific style additions. These extend site.css's own tokens
+   (colors, fonts, spacing) rather than introducing a new visual language.
+   Pending merge into assets/site.css; safe to leave inline until then.
+   ========================================================================= */
+.scenario-eyebrow {
+  font-family: var(--font-medium);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--c-accent);
+  margin: 0 0 12px;
+}
+/* "What the research showed" / "Options we considered" sub-labels read as
+   running body copy now, not as headings: same size, weight and color as
+   .case-section p, just still a separate block so it keeps its own line. */
+.case-section h3 {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 19px;
+  letter-spacing: -0.01em;
+  line-height: 1.65;
+  color: #BFC0C3;
+  margin: 0;
+}
+/* "Result" card inside a scenario: reuses .flow-grid (so the card gets the
+   exact same column width as the Challenge/Solution cards above it, even
+   for the Responsible Gambling section, which has no flow-grid of its own)
+   and .flow-card for the box treatment. "Result" sits inline with the
+   before/after numbers and the delta pill, on one row, with the metric's
+   label as a caption underneath. */
+.result-grid { margin-top: 40px; }
+.result-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.result-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.result-caption {
+  font-size: 14px;
+  color: var(--c-text-dim);
+  line-height: 1.5;
+  margin: 0;
+  max-width: none;
+}
+
+.option-plain-list {
+  margin: 8px 0 0;
+  padding-left: 20px;
+  max-width: 76ch;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.option-plain-list li {
+  font-size: 19px;
+  letter-spacing: -0.01em;
+  line-height: 1.65;
+  color: #BFC0C3;
+}
+.option-plain-list li strong { color: var(--c-text); font-family: var(--font-medium); font-weight: 500; }
+.option-status {
+  display: inline-block;
+  font-family: var(--font-medium);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-radius: 100px;
+  padding: 3px 11px;
+  margin-right: 10px;
+  vertical-align: 1px;
+}
+.option-status.is-rejected { color: #e8a97e; background: #4a2a1a; }
+.option-status.is-chosen { color: var(--c-positive); background: #1c3e17; }
+
+.placeholder-shot {
+  border: 1px dashed var(--c-border);
+  border-radius: 12px;
+  background: var(--c-panel);
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
+  min-height: 260px;
+}
+.shot-pair.align-top { align-items: flex-start; }
+.placeholder-shot .ph-icon { width: 30px; height: 30px; color: var(--c-text-dim); flex: none; }
+.placeholder-shot .ph-label {
+  font-family: var(--font-medium);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--c-accent);
+}
+.placeholder-shot .ph-desc { font-size: 13.5px; color: var(--c-text-muted); max-width: 42ch; line-height: 1.5; }
+
+.principle-inline { max-width: 480px; margin-top: 28px; }
+
+.decision-block { margin-top: 28px; }
+.decision-block .flow-block { margin-top: 0 !important; }
+</style>
 </head>
 <body>
 <div data-framer-root class="framer-GJKJH framer-72rtr7 site-page" id="top" data-page="work" style="min-height:100vh;width:auto">
@@ -34,91 +145,138 @@
 <h1>RG.org</h1>
 <a class="design-system-badge" href="https://www.figma.com/design/vjPQ9B0Hz0JdG5PdUH27iZ/Design-System--Daniel-Bogdanov---rg.org-?node-id=1-3" target="_blank" rel="noopener noreferrer" data-i18n="case_common.design_system_label">Design System</a>
 </div>
-<p class="case-subtitle" data-i18n="case-rg.subtitle">UX-система рейтингов букмекерских контор и бонусов с приоритетом Responsible Gambling для рынков США и Канады</p>
+<p class="case-subtitle">Платформа рейтингов и бонусов букмекеров США и Канады, устроенная так, чтобы коммерческие интересы и доверие игрока не приходилось приносить в жертву друг другу.</p>
 <div class="case-meta"><span data-i18n="case_common.role_meta">Product UI/UX Designer</span><span data-i18n="case-rg.meta.1">US & Canada sportsbooks</span><span data-i18n="case-rg.meta.2">Responsible Gambling</span></div>
-</header><figure class="shot reveal">
-<img src="../images/rg-main.png" alt="Главная страница rg.org: постоянная навигация, hero «Empowering Responsible Betting», список Top Sportsbooks и правый rail Responsible Gambling" width="1259" height="787" loading="lazy">
-</figure><section class="case-section case-summary reveal">
-<p class="section-label" data-i18n="case_common.summary_label">01. Summary</p>
-<p data-i18n="case-rg.summary.0">RG.org, платформа о букмекерах США и Канады: рейтинги, бонусы и ответственная игра в одном пути. Нужно было совместить коммерцию с доверием, не жертвуя ни одним из них.</p><p data-i18n="case-rg.summary.1"><strong>Роль и фокус:</strong> Product UI/UX Designer, навигация (левое меню + rail Responsible Gambling), карточки рейтинга, паттерн каталога бонусов и мобильная адаптация ключевых списков.</p>
-</section><div class="metrics-grid metrics-grid--compact reveal"><div class="metric-tile">
-<div class="metric-label" data-i18n="case-rg.metric.0.label">Conversion to CTA («Claim Bonus» / «Go to Website»)</div>
-<div class="metric-values"><span class="metric-before">2,8%</span><span class="metric-after">6,1%</span></div>
-<span class="metric-delta">+118%</span>
-</div><div class="metric-tile">
-<div class="metric-label" data-i18n="case-rg.metric.1.label">Time to Find Recommended Sportsbook (медиана)</div>
-<div class="metric-values"><span class="metric-before">74 сек</span><span class="metric-after">26 сек</span></div>
-<span class="metric-delta">−65%</span>
-</div><div class="metric-tile">
-<div class="metric-label" data-i18n="case-rg.metric.2.label">Mobile Retention Rate (30-day)</div>
-<div class="metric-values"><span class="metric-before">18%</span><span class="metric-after">29%</span></div>
-<span class="metric-delta">+61%</span>
-</div><div class="metric-tile">
-<div class="metric-label" data-i18n="case-rg.metric.3.label">CSAT по доверию к рейтингу (Non-Paid List)</div>
-<div class="metric-values"><span class="metric-before">4,0 / 5</span><span class="metric-after">4,7 / 5</span></div>
-<span class="metric-delta">+18%</span>
-</div></div><section class="case-section reveal">
-<p class="section-label" data-i18n="case_common.research_label">02. Research & Design Principles</p>
-
-<p data-i18n="case-rg.research.0"><strong>Bookies.com</strong> отказывается от видимого балла: порядок карточек и badge-«огонёк» заменяют рейтинг, поэтому его не подделать, но и не проверить.</p>
-<p data-i18n="case-rg.research.1"><strong>Covers.com</strong> делает ставку на авторитет экспертов и метрику «NFL Betting Combine», но плотность контента конкурирует за внимание.</p>
-<p data-i18n="case-rg.research.2">В модуле «Betting Options» (4.2) балл показан как проверяемая арифметика, а не спрятан в число. В Top Sportsbooks (4.3) пользователь сам выбирает критерий, чего нет у конкурентов.</p>
-
-</section><div class="principles-grid reveal"><div class="principle-card">
-<span class="q">01</span>
-<h4 data-i18n="case-rg.principle.0.title">Show the math, not just the number</h4>
-<p data-i18n="case-rg.principle.0.body">Вес каждой под-метрики и шаг корректировки видны в интерфейсе, а не спрятаны, как на Covers.com и Bookies.com.</p>
-</div><div class="principle-card">
-<span class="q">02</span>
-<h4 data-i18n="case-rg.principle.1.title">Safety-контент как равноправный резидент, а не сноска</h4>
-<p data-i18n="case-rg.principle.1.body">Rail Responsible Gambling держится рядом с рейтингом на всю глубину скролла.</p>
-</div></div><section class="case-section reveal">
-<p class="section-label" data-i18n="case_common.design_label">03. Design System</p>
-
-<p data-i18n="case-rg.design.0">Скоринговый бейдж и панель сортировки (Featured / Rating / Bonus / Withdrawal speed) являются общими компонентами для Top Sportsbooks и Top Bonuses, без отдельного UI под каждый раздел.</p>
-<p data-i18n="case-rg.design.1">Trust-слой опирается не на один элемент: бейдж «NON-PAID LIST», дата «Last Verified» и rail «Start to bet responsibly» работают вместе, а разделы добавляет контент-команда без нового UI.</p>
-
-</section><figure class="shot reveal">
-<img src="../images/rg-design-system.png" alt="Библиотека контентных компонентов: категории, лента Sportsbooks Discovery, блок бонусов, карточки авторов, лента отзывов пользователей, сетка статей, виджет FAQ и виджет приложений" width="1280" height="720" loading="lazy">
-</figure><section class="case-section reveal"><p class="section-label" data-i18n="case_common.key_pages_label">04. Key Pages & Elements</p><div class="flow-block reveal">
+</header><div class="shot-pair reveal">
+<figure class="shot">
+<img src="../images/rg-main.png" alt="Главная страница RG.org: постоянная левая навигация, хиро-блок «Empowering Responsible Betting», список Top Sportsbooks и панель ответственной игры справа." width="1259" height="787" loading="lazy">
+</figure>
+<figure class="shot">
+<img src="../images/rg-mobile-main.png" alt="Главная страница RG.org на мобильном: тот же хиро-блок и карточки-ярлыки, схлопывающиеся в одноколоночную ленту Top Sportsbooks." width="364" height="780" loading="lazy">
+</figure>
+</div><section class="case-section case-summary reveal">
+<h2>Обзор</h2>
+<p>RG.org помогает выбрать букмекера в США или Канаде, а заодно и бонус, которому действительно можно доверять, без чтения пяти обзорных сайтов. Сложность никогда не сводилась к одному экрану: бизнес-модель (партнёрский доход приходит с каждого клика «Go to Website») и обещание читателю (рейтинг, который нельзя купить) тянут в разные стороны, если интерфейс намеренно их не разводит.</p>
+<p style="margin-top:16px"><strong>Роль и фокус:</strong> продакт-дизайнер UI/UX. Навигация (левое меню и панель ответственной игры), система рейтинговых карточек, паттерн каталога бонусов и мобильная адаптация ключевых списков.</p>
+<p style="margin-top:16px">Остальная часть кейса построена вокруг трёх задач, с которыми посетитель реально приходит на сайт, с исследованием и отклонёнными вариантами за каждым решением, а не только готовыми экранами.</p>
+</section><section class="case-section reveal">
+<h2>Исследование: где ломается доверие</h2>
+<p>Прежде чем взяться за экраны, я изучил, как люди реально отзываются о сайтах, с которыми RG.org конкурирует за один и тот же момент доверия: Covers.com, Action Network и Dimers, и делал это по реальным отзывам пользователей, а не по догадкам.</p>
+<p style="margin-top:16px">Доверие на всех трёх сайтах строится на одном и том же наборе вещей: коэффициенты и движение линии в реальном времени, которые читатель может наблюдать сам, бесплатные конкурсы без риска для денег и служба поддержки, которая отвечает напрямую. Пользователи <strong>Action Network</strong> отдельно отмечают, что воспринимают сервис как профессиональный исследовательский инструмент, а не просто приложение со счётом. «Такое чувство, будто за каждой ставкой стоит профессиональная аналитическая команда».</p>
+<p style="margin-top:16px">Доверие ломается на другом наборе вещей, и форма поломки всегда одна и та же. Читатели <strong>Covers.com</strong> открыто сомневаются в экспертных и компьютерных прогнозах: некоторые упоминают точность ниже 50% и предупреждают остальных «быть осторожнее». Выплаты бонусов и реферальных вознаграждений зависают на недели и на Covers, и на Action Network, без какого-либо видимого статуса между этими точками. Пользователи <strong>Dimers</strong> сталкиваются с разрывом функциональности между приложением и сайтом, а хуже того, получают двойное списание при повторном входе через Apple или iCloud на втором устройстве.</p>
+<figure class="shot reveal" style="margin-top:36px;margin-bottom:44px">
+<img src="../images/rg-competitor-research.png" alt="Синтез отзывов пользователей Covers.com, Action Network и Dimers: карточки цитат от самих пользователей каждого сайта и зелёно-красная сетка, сортирующая то, что формирует доверие (данные в реальном времени, бесплатные конкурсы, быстрая поддержка), от того, что его ломает: точность прогнозов ниже 50%, медленные выплаты вознаграждений, разрывы функциональности между приложением и сайтом и двойное списание при входе через Apple/iCloud." loading="lazy">
+</figure>
+</section><section class="case-section reveal">
+<h2>Проверить конкретного оператора перед тем, как доверить ему деньги</h2>
+<p>Посетитель попадает на обзор одного оператора с единственным вопросом: достаточно ли это легитимно, чтобы внести деньги? Обычно он приходит сюда из поисковой выдачи или сравнительной таблицы, не просто листает, а решает, можно ли доверять одной длинной странице настолько, чтобы действовать.</p>
+<h3 style="margin-top:6px">Что показало исследование</h3>
+<p style="margin-top:6px">Старый обзор прятал две вещи, которые реально формируют доверие (ключевые цифры и то, кто проверял текст на фактическую точность), внутри стены редакционного текста, которую читателю приходилось пролистывать, чтобы до них добраться.</p>
+<h3 style="margin-top:6px">Какие варианты рассматривались</h3>
+<ul class="option-plain-list">
+<li><span class="option-status is-rejected">Отклонено</span><strong>Блок краткого содержания в самом верху:</strong> сводил обзор к рекламному тексту и разрушал ощущение «это реально проверено».</li>
+<li><span class="option-status is-rejected">Отклонено</span><strong>Виджет с ключевыми цифрами, плавающий при скролле:</strong> конкурировал с кнопкой CTA за то же место на экране в мобильной версии.</li>
+<li><span class="option-status is-chosen">Выбрано</span><strong>Закреплённое оглавление, карточка с цифрами под заголовком и видимая подпись фактчекера:</strong> делают длинную страницу удобной для навигации, не срезая содержание, которое и создаёт доверие.</li>
+</ul>
+<div class="decision-block"><div class="flow-block reveal">
 <figure class="shot reveal">
-<img src="../images/rg-review.png" alt="Страница обзора FanDuel Sportsbook: sticky-оглавление, карточка с ключевыми цифрами, вкладки NJ review / iOS / Android / User Reviews и подпись фактчекера" width="1440" height="900" loading="lazy">
+<img src="../images/rg-review.png" alt="Страница обзора FanDuel Sportsbook: закреплённое оглавление, карточка с ключевыми цифрами, вкладки NJ review / iOS / Android / User Reviews и подпись фактчекера." width="1440" height="900" loading="lazy">
 </figure>
 <div class="flow-grid">
-<div class="flow-card challenge"><p class="flow-card-label" data-i18n="case_common.challenge_label">Challenge</p><p data-i18n="case-rg.flow.0.challenge">Длинный обзор оператора было сложно сканировать, а проверка фактов оставалась незаметной.</p></div>
-<div class="flow-card solution"><p class="flow-card-label" data-i18n="case_common.solution_label">Solution</p><p data-i18n="case-rg.flow.0.solution">Sticky-оглавление, карточка с ключевыми цифрами и подпись фактчекера ускоряют чтение и доверие.</p></div>
+<div class="flow-card challenge"><p class="flow-card-label" data-i18n="case_common.challenge_label">Challenge</p><p>Длинный обзор оператора было сложно просканировать взглядом, а фактчекинг было легко пропустить.</p></div>
+<div class="flow-card solution"><p class="flow-card-label" data-i18n="case_common.solution_label">Solution</p><p>Закреплённое оглавление, карточка с ключевыми цифрами и видимая подпись фактчекера ускоряют и чтение, и формирование доверия.</p></div>
 </div>
-</div><div class="flow-block reveal">
+</div></div>
+<div class="flow-grid result-grid">
+<div class="flow-card result-card">
+<div class="result-row"><span class="metric-before">4.0 / 5</span><span class="metric-after">4.7 / 5</span><span class="metric-delta">+18%</span></div>
+<p class="result-caption">Рейтинг доверия к списку букмекеров (Non-Paid List)</p>
+</div>
+</div>
+</section><section class="case-section reveal">
+<h2>Сравнить букмекеров и выбрать по тому, что важно именно тебе</h2>
+<p>Разные посетители ранжируют букмекеров по-разному: по скорости вывода средств, размеру бонуса или просто по самому высокому рейтингу. Один статичный рейтинг навязывает всем одну иерархию, независимо от того, что на самом деле важно конкретному человеку.</p>
+<h3 style="margin-top:6px">Что показало исследование</h3>
+<p style="margin-top:6px">Здесь проявляется та же закономерность, что и в исследовании. Пользователи доверяют Action Network именно потому, что данные (коэффициенты, движение линии) обновляются у них на глазах, а не потому, что сайт просит им поверить. У собственного рейтинга RG.org была обратная проблема: один статичный балл без возможности увидеть, как он пересчитывается под то, что важно конкретному посетителю.</p>
+<h3 style="margin-top:6px">Какие варианты рассматривались</h3>
+<ul class="option-plain-list">
+<li><span class="option-status is-rejected">Отклонено</span><strong>Опрос предпочтений при первом визите:</strong> добавлял лишний шаг перед списком, ради которого посетитель и пришёл, а приоритеты всё равно меняются от ставки к ставке.</li>
+<li><span class="option-status is-rejected">Отклонено</span><strong>Сохранённые предпочтения на уровне аккаунта:</strong> требовали системы аккаунтов, которой у RG.org пока не было, а большая часть трафика приходит без авторизации.</li>
+<li><span class="option-status is-chosen">Выбрано</span><strong>Всегда видимая панель пересортировки (Featured / Rating / Bonus / Withdrawal speed) над списком:</strong> превращает один рейтинг в несколько честных срезов одних и тех же данных без какой-либо настройки.</li>
+</ul>
+<div class="decision-block"><div class="flow-block reveal">
 <figure class="shot reveal">
-<img src="../images/rg-top-sportsbooks.png" alt="Раздел Top Sportsbooks: панель сортировки и ранжированные карточки #1–#5 с баллом, отзывами, скоростью вывода, кнопкой Go to Website" width="1440" height="989" loading="lazy">
+<img src="../images/rg-top-sportsbooks.png" alt="Top Sportsbooks: панель пересортировки и карточки рейтинга с #1 по #5 с баллом, отзывами, скоростью вывода средств и кнопкой Go to Website." width="1446" height="1005" loading="lazy" style="border:none;background:none">
 </figure>
 <div class="flow-grid">
-<div class="flow-card challenge"><p class="flow-card-label" data-i18n="case_common.challenge_label">Challenge</p><p data-i18n="case-rg.flow.1.challenge">Статичный агрегированный балл навязывал одну иерархию, хотя пользователям важны разные критерии.</p></div>
-<div class="flow-card solution"><p class="flow-card-label" data-i18n="case_common.solution_label">Solution</p><p data-i18n="case-rg.flow.1.solution">Панель пересортировки превращает список в набор срезов, а «Last Verified» проверяет строку сразу.</p></div>
+<div class="flow-card challenge"><p class="flow-card-label" data-i18n="case_common.challenge_label">Challenge</p><p>Статичный сводный балл навязывал одну иерархию всем, хотя людям важны разные вещи.</p></div>
+<div class="flow-card solution"><p class="flow-card-label" data-i18n="case_common.solution_label">Solution</p><p>Панель пересортировки превращает список в набор честных срезов, а метка «Last Verified» подтверждает актуальность строки на месте.</p></div>
 </div>
-</div><div class="flow-block reveal">
+</div></div>
+<div class="flow-grid result-grid">
+<div class="flow-card result-card">
+<div class="result-row"><span class="metric-before">74 sec</span><span class="metric-after">26 sec</span><span class="metric-delta">−65%</span></div>
+<p class="result-caption">Время поиска рекомендованного букмекера (медиана)</p>
+</div>
+</div>
+</section><section class="case-section reveal">
+<h2>Найти бонус, которому реально можно доверять</h2>
+<p>Бонусы устроены абсолютно по-разному: депозитный match, no-deposit, odds boost. А промокод, срок которого истёк вчера, хуже, чем отсутствие бонуса вообще, ведь это нарушенное обещание именно в тот момент, когда RG.org просит довериться ему.</p>
+<h3 style="margin-top:6px">Что показало исследование</h3>
+<p style="margin-top:6px">Сравнение предложений означало чтение условий бонуса каждого бренда в своём формате, без видимого сигнала о том, действует ли промокод до сих пор.</p>
+<h3 style="margin-top:6px">Какие варианты рассматривались</h3>
+<ul class="option-plain-list">
+<li><span class="option-status is-rejected">Отклонено</span><strong>Сортировка только по размеру бонуса:</strong> поощряла самую большую цифру в заголовке независимо от того, насколько жёсткими были условия.</li>
+<li><span class="option-status is-chosen">Выбрано</span><strong>Единая анатомия карточки для каждого бонуса, редакционные вкладки сортировки и видимая дата Last Verified на каждой карточке:</strong> делают сравнение честным и не дают спрятать просроченный промокод.</li>
+</ul>
+<div class="decision-block"><div class="flow-block reveal">
 <figure class="shot reveal">
-<img src="../images/rg-top-bonuses.png" alt="Раздел Top Bonuses: бейдж Filters (7), табы сортировки, сетка карточек с промокодом и кнопкой Claim bonus" width="1440" height="890" loading="lazy">
+<img src="../images/rg-top-bonuses.png" alt="Top Bonuses: бейдж Filters (7), вкладки сортировки и сетка карточек с промокодом и кнопкой Claim bonus." width="1446" height="901" loading="lazy" style="border:none;background:none">
 </figure>
 <div class="flow-grid">
-<div class="flow-card challenge"><p class="flow-card-label" data-i18n="case_common.challenge_label">Challenge</p><p data-i18n="case-rg.flow.2.challenge">Разные по структуре бонусы сложно сравнить на глаз, а неактуальный промокод рушит доверие к каталогу.</p></div>
-<div class="flow-card solution"><p class="flow-card-label" data-i18n="case_common.solution_label">Solution</p><p data-i18n="case-rg.flow.2.solution">Единая анатомия карточки и табы редакции упрощают выбор между офферами.</p></div>
+<div class="flow-card challenge"><p class="flow-card-label" data-i18n="case_common.challenge_label">Challenge</p><p>Структурно разные бонусы было сложно сравнить с одного взгляда, а просроченный промокод подрывал доверие ко всему каталогу.</p></div>
+<div class="flow-card solution"><p class="flow-card-label" data-i18n="case_common.solution_label">Solution</p><p>Единая анатомия карточки и редакционные вкладки сортировки упрощают сравнение предложений.</p></div>
 </div>
-</div><div class="flow-block reveal">
-<div class="shot-mobile-row reveal"><figure class="shot reveal">
-<img src="../images/rg-mobile-main.png" alt="Мобильная главная: hero, карточки-шорткаты, начало ленты Top Sportsbooks" width="364" height="780" loading="lazy">
-</figure><figure class="shot reveal">
-<img src="../images/rg-mobile-sportsbooks.png" alt="Лента Top Sportsbooks в одну колонку с той же панелью сортировки" width="360" height="780" loading="lazy">
-</figure><figure class="shot reveal">
-<img src="../images/rg-mobile-menu.png" alt="Раскрытое меню: поиск «Search for Responsible Gambling» вверху, вложенный список Sportsbooks" width="360" height="780" loading="lazy">
-</figure><figure class="shot reveal">
-<img src="../images/rg-mobile-articles.png" alt="Панель «How we reviewed this article»: авторы, проверка фактов и история версий обзора" width="360" height="780" loading="lazy">
-</figure></div>
-<div class="flow-grid">
-<div class="flow-card challenge"><p class="flow-card-label" data-i18n="case_common.challenge_label">Challenge</p><p data-i18n="case-rg.flow.3.challenge">На мобильном для трёх слоёв desktop не хватало места, и safety-контент терялся в длинном списке.</p></div>
-<div class="flow-card solution"><p class="flow-card-label" data-i18n="case_common.solution_label">Solution</p><p data-i18n="case-rg.flow.3.solution">Каждый слой получил свой мобильный паттерн, а safety вынесен строкой в верх меню.</p></div>
+</div></div>
+<div class="flow-grid result-grid">
+<div class="flow-card result-card">
+<div class="result-row"><span class="metric-before">2.8%</span><span class="metric-after">6.1%</span><span class="metric-delta">+118%</span></div>
+<p class="result-caption">Конверсия в CTA («Claim Bonus» / «Go to Website»)</p>
 </div>
-</div></section><section class="next-case reveal reveal">
+</div>
+</section><section class="case-section reveal">
+<h2>Одна система за обоими списками</h2>
+<p>Бейдж балла и панель сортировки (Featured / Rating / Bonus / Withdrawal speed) являются общими компонентами для Top Sportsbooks и Top Bonuses, а не отдельным интерфейсом, построенным дважды для каждого раздела.</p>
+<p style="margin-top:16px">Слой доверия тоже устроен не одним элементом: бейдж «Non-Paid List», дата «Last Verified» и панель «Start to bet responsibly» работают вместе, и редакционная команда может добавлять новые разделы без нового интерфейса.</p>
+</section><figure class="shot reveal" style="margin-top:-20px;margin-bottom:-20px">
+<img src="../images/rg-design-system.png" alt="Общая библиотека компонентов: категории, лента Sportsbooks Discovery, блок бонусов, карточки авторов, лента пользовательских отзывов, сетка статей, виджет FAQ и виджет приложений." width="1280" height="720" loading="lazy">
+</figure><section class="case-section reveal">
+<h2>Результаты вкратце</h2>
+<div class="flow-grid result-grid glance-grid">
+<div class="flow-card result-card">
+<div class="result-row"><span class="metric-before">2.8%</span><span class="metric-after">6.1%</span><span class="metric-delta">+118%</span></div>
+<p class="result-caption">Конверсия в CTA («Claim Bonus» / «Go to Website»)</p>
+</div>
+<div class="flow-card result-card">
+<div class="result-row"><span class="metric-before">74 sec</span><span class="metric-after">26 sec</span><span class="metric-delta">−65%</span></div>
+<p class="result-caption">Время поиска рекомендованного букмекера (медиана)</p>
+</div>
+<div class="flow-card result-card">
+<div class="result-row"><span class="metric-before">18%</span><span class="metric-after">29%</span><span class="metric-delta">+61%</span></div>
+<p class="result-caption">Удержание мобильных пользователей (30 дней)</p>
+</div>
+<div class="flow-card result-card">
+<div class="result-row"><span class="metric-before">4.0 / 5</span><span class="metric-after">4.7 / 5</span><span class="metric-delta">+18%</span></div>
+<p class="result-caption">Рейтинг доверия к списку букмекеров (Non-Paid List)</p>
+</div>
+</div>
+</section><section class="case-section reveal">
+<h2>Единый путь от начала до конца</h2>
+<p>Три сценария выше на самом деле один маршрут по сайту, и это самый простой и частый путь пользователей: попасть на главную, сузить список в Top Sportsbooks, открыть полный обзор одного оператора, чтобы убедиться, что ему стоит доверять, а затем перейти на сайт этого оператора и зарегистрироваться. Вот этот маршрут целиком, экран за экраном.</p>
+<figure class="shot reveal" style="margin-top:36px;margin-bottom:44px">
+<img src="../images/rg-routine-flow.png" alt="Типовой путь по RG.org: главная страница, список Top Sportsbooks, обзор одного букмекера и переход на сайт самого оператора." width="1766" height="1218" loading="lazy">
+</figure>
+</section><section class="next-case reveal reveal">
 <p class="section-label" data-i18n="case_common.next_case_label">Next case</p>
 <a class="next-case-link" href="case-bookmaker.html"><h2>Bookmaker-Ratings.ru<span class="arrow">&rarr;</span></h2></a>
 </section><footer class="site-footer reveal">

@@ -11,14 +11,125 @@
   gtag('config', 'G-QBJFB6J97Y');
 </script>
 <meta charset="utf-8">
-<title>Bookmaker-Ratings.ru | UX case study | Daniel</title>
+<title>Bookmaker-Ratings.ru | UX-кейс | Daniel</title>
 <meta name="viewport" content="width=device-width">
-<meta name="description" content="Редизайн информационной архитектуры и системы рейтингов букмекерских контор">
-<meta property="og:title" content="Bookmaker-Ratings.ru | UX case study | Daniel">
-<meta property="og:description" content="Редизайн информационной архитектуры и системы рейтингов букмекерских контор">
+<meta name="description" content="Платформа рейтингів і порівняння для 500+ букмекерських операторів, побудована так, щоб редакційний сигнал довіри і каталог, орієнтований на партнерський дохід, не конкурували одне з одним.">
+<meta property="og:title" content="Bookmaker-Ratings.ru | UX-кейс | Daniel">
+<meta property="og:description" content="Платформа рейтингів і порівняння для 500+ букмекерських операторів, побудована так, щоб редакційний сигнал довіри і каталог, орієнтований на партнерський дохід, не конкурували одне з одним.">
 <link rel="stylesheet" href="../assets/fonts.css">
 <link rel="stylesheet" href="../assets/framer.css">
 <link rel="stylesheet" href="../assets/site.css">
+<style>
+
+/* =========================================================================
+   Page-specific style additions. These extend site.css's own tokens
+   (colors, fonts, spacing) rather than introducing a new visual language.
+   Pending merge into assets/site.css; safe to leave inline until then.
+   ========================================================================= */
+.scenario-eyebrow {
+  font-family: var(--font-medium);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--c-accent);
+  margin: 0 0 12px;
+}
+/* "What the research showed" / "Options we considered" sub-labels read as
+   running body copy now, not as headings: same size, weight and color as
+   .case-section p, just still a separate block so it keeps its own line. */
+.case-section h3 {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 19px;
+  letter-spacing: -0.01em;
+  line-height: 1.65;
+  color: #BFC0C3;
+  margin: 0;
+}
+/* "Result" card inside a scenario: reuses .flow-grid (so the card gets the
+   exact same column width as the Challenge/Solution cards above it, even
+   for the Responsible Gambling section, which has no flow-grid of its own)
+   and .flow-card for the box treatment. "Result" sits inline with the
+   before/after numbers and the delta pill, on one row, with the metric's
+   label as a caption underneath. */
+.result-grid { margin-top: 40px; }
+.result-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.result-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.result-caption {
+  font-size: 14px;
+  color: var(--c-text-dim);
+  line-height: 1.5;
+  margin: 0;
+  max-width: none;
+}
+
+.option-plain-list {
+  margin: 8px 0 0;
+  padding-left: 20px;
+  max-width: 76ch;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.option-plain-list li {
+  font-size: 19px;
+  letter-spacing: -0.01em;
+  line-height: 1.65;
+  color: #BFC0C3;
+}
+.option-plain-list li strong { color: var(--c-text); font-family: var(--font-medium); font-weight: 500; }
+.option-status {
+  display: inline-block;
+  font-family: var(--font-medium);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-radius: 100px;
+  padding: 3px 11px;
+  margin-right: 10px;
+  vertical-align: 1px;
+}
+.option-status.is-rejected { color: #e8a97e; background: #4a2a1a; }
+.option-status.is-chosen { color: var(--c-positive); background: #1c3e17; }
+
+.placeholder-shot {
+  border: 1px dashed var(--c-border);
+  border-radius: 12px;
+  background: var(--c-panel);
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
+  min-height: 260px;
+}
+.shot-pair.align-top { align-items: flex-start; }
+.placeholder-shot .ph-icon { width: 30px; height: 30px; color: var(--c-text-dim); flex: none; }
+.placeholder-shot .ph-label {
+  font-family: var(--font-medium);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--c-accent);
+}
+.placeholder-shot .ph-desc { font-size: 13.5px; color: var(--c-text-muted); max-width: 42ch; line-height: 1.5; }
+
+.principle-inline { max-width: 480px; margin-top: 28px; }
+
+.decision-block { margin-top: 28px; }
+.decision-block .flow-block { margin-top: 0 !important; }
+</style>
 </head>
 <body>
 <div data-framer-root class="framer-GJKJH framer-72rtr7 site-page" id="top" data-page="work" style="min-height:100vh;width:auto">
@@ -34,95 +145,144 @@
 <h1>Bookmaker-Ratings.ru</h1>
 <a class="design-system-badge" href="https://www.figma.com/design/qNowROVqXsZcoUkOIf2GZK/Design-System-RB--Daniel-Bogdanov-?node-id=99-2070" target="_blank" rel="noopener noreferrer" data-i18n="case_common.design_system_label">Design System</a>
 </div>
-<p class="case-subtitle" data-i18n="case-bookmaker.subtitle">Редизайн информационной архитектуры и системы рейтингов букмекерских контор</p>
-<div class="case-meta"><span data-i18n="case_common.role_meta">Product UI/UX Designer</span><span data-i18n="case-bookmaker.meta.1">Betting aggregator · 500+ операторов</span><span data-i18n="case-bookmaker.meta.2">Mobile 60%+ трафика</span></div>
-</header><figure class="shot reveal">
-<img src="../images/br-main.png" alt="Верхний экран главной страницы bookmaker-ratings.ru: блок «Народный рейтинг» с карточками топ-5 букмекеров" width="1440" height="900" loading="lazy">
-</figure><section class="case-section case-summary reveal">
-<p class="section-label" data-i18n="case_common.summary_label">01. Summary</p>
-<p data-i18n="case-bookmaker.summary.0">Bookmaker-Ratings.ru, агрегатор рейтингов букмекеров с базой 500+ операторов, нужно было превратить в понятный инструмент: от «кто надёжнее» до «где выгоднее бонус».</p><p data-i18n="case-bookmaker.summary.1"><strong>Роль и фокус:</strong> Product UI/UX Designer, информационная архитектура каталога, дизайн-система карточных компонентов, паттерны сравнения и мобильная адаптация (60%+ трафика).</p>
-</section><div class="metrics-grid metrics-grid--compact reveal"><div class="metric-tile">
-<div class="metric-label" data-i18n="case-bookmaker.metric.0.label">CTR по карточкам БК (переход на сайт букмекера)</div>
-<div class="metric-values"><span class="metric-before">4,1%</span><span class="metric-after">9,6%</span></div>
-<span class="metric-delta">+134%</span>
-</div><div class="metric-tile">
-<div class="metric-label" data-i18n="case-bookmaker.metric.1.label">Time to Find Best Bonus (медиана)</div>
-<div class="metric-values"><span class="metric-before">54 сек</span><span class="metric-after">21 сек</span></div>
-<span class="metric-delta">−61%</span>
-</div><div class="metric-tile">
-<div class="metric-label" data-i18n="case-bookmaker.metric.2.label">Mobile Retention Rate (7-day)</div>
-<div class="metric-values"><span class="metric-before">22%</span><span class="metric-after">35%</span></div>
-<span class="metric-delta">+59%</span>
-</div><div class="metric-tile">
-<div class="metric-label" data-i18n="case-bookmaker.metric.3.label">CSAT (опрос после перехода к БК)</div>
-<div class="metric-values"><span class="metric-before">3,9 / 5</span><span class="metric-after">4,6 / 5</span></div>
-<span class="metric-delta">+18%</span>
-</div></div><section class="case-section reveal">
-<p class="section-label" data-i18n="case_common.research_label">02. Research & Design Principles</p>
-
-<p data-i18n="case-bookmaker.research.0"><strong>Metaratings.ru</strong> использует рейтинг 0–100 с прозрачным порогом доверия (50+ отзывов), но сам балл нигде не раскладывается на составляющие.</p>
-<p data-i18n="case-bookmaker.research.1"><strong>Bookmakers-rank.ru</strong> использует карточный формат с разделом «Чёрный список», но методология («7 факторов») вынесена в подвал страницы, отдельно от оценки.</p>
-<p data-i18n="case-bookmaker.research.2">Bookmaker-ratings.ru идёт дальше: «Жалобы» со статистикой разрешения (4.4) вместо статичного blacklist, и ROI-трек-рекорд (4.3) вместо непрозрачного балла прогнозиста.</p>
-
-</section><div class="principles-grid reveal"><div class="principle-card">
-<span class="q">01</span>
-<h4 data-i18n="case-bookmaker.principle.0.title">Доверие раньше конверсии</h4>
-<p data-i18n="case-bookmaker.principle.0.body">Доказательство (ROI%, статус жалобы, счётчик активаций) видно до кнопки перехода к БК, а не после.</p>
-</div><div class="principle-card">
-<span class="q">02</span>
-<h4 data-i18n="case-bookmaker.principle.1.title">Разложенный, а не свёрнутый скоринг</h4>
-<p data-i18n="case-bookmaker.principle.1.body">Балл всегда раскладывается на измеримую составляющую, в отличие от Metaratings.ru.</p>
-</div></div><section class="case-section reveal">
-<p class="section-label" data-i18n="case_common.design_label">03. Design System</p>
-
-<p data-i18n="case-bookmaker.design.0">Карточная система построена на одном компоненте с тремя вариантами плотности (<strong>rating-card</strong>, <strong>bonus-card</strong>, <strong>review-card</strong>), с общей сеткой отступов и токенами цвета.</p>
-<p data-i18n="case-bookmaker.design.1">Бейджи сведены в единую таксономию статусов со своим цветом, чтобы 2–3 бейджа не создавали шум. Баллы переведены на общий градиент success / neutral / warning.</p>
-<p data-i18n="case-bookmaker.design.2">Это даёт масштабируемость: редакция добавляет букмекеров и бонусы через готовые компоненты без участия дизайнера, а UI остаётся консистентным при росте каталога.</p>
-<p data-i18n="case-bookmaker.design.3">Маскот-звезда с разными эмоциями заменяет иконки попапов: sad/serious/dizzy смягчают тон ошибки, wink/surprised дают позитив, UFO и «подарок» дарят wow-моменты.</p>
-
-</section><figure class="shot reveal">
-<img src="../images/br-design-system.png" alt="Библиотека UI-компонентов каталога: хедер, мобильное меню и уведомления, tab-меню, блок заголовков, состояния карточек, панель фильтров и её раскрытое состояние" width="1280" height="720" loading="lazy">
-</figure><div class="gif-grid"><figure class="shot reveal"><img src="../images/br-gif-happy.gif" alt="Маскот, wink" loading="lazy"><figcaption>wink</figcaption></figure><figure class="shot reveal"><img src="../images/br-gif-sad.gif" alt="Маскот, sad" loading="lazy"><figcaption>sad</figcaption></figure><figure class="shot reveal"><img src="../images/br-gif-wow.gif" alt="Маскот, surprised" loading="lazy"><figcaption>surprised</figcaption></figure><figure class="shot reveal"><img src="../images/br-gif-serious.gif" alt="Маскот, serious" loading="lazy"><figcaption>serious</figcaption></figure><figure class="shot reveal"><img src="../images/br-gif-dizzy.gif" alt="Маскот, dizzy" loading="lazy"><figcaption>dizzy</figcaption></figure><figure class="shot reveal"><img src="../images/br-gif-ufo.gif" alt="Маскот, UFO" loading="lazy"><figcaption>UFO</figcaption></figure><figure class="shot reveal"><img src="../images/br-gif-gift.gif" alt="Маскот, подарок" loading="lazy"><figcaption>gift</figcaption></figure></div><section class="case-section reveal"><p class="section-label" data-i18n="case_common.key_pages_label">04. Key Pages & Elements</p><div class="flow-block reveal">
+<p class="case-subtitle">Платформа рейтингів і порівняння для 500+ букмекерських операторів, побудована так, щоб редакційний сигнал довіри і каталог, орієнтований на партнерський дохід, не конкурували одне з одним.</p>
+<div class="case-meta"><span data-i18n="case_common.role_meta">Product UI/UX Designer</span><span data-i18n="case-bookmaker.meta.1">Betting aggregator · 500+ operators</span><span data-i18n="case-bookmaker.meta.2">Mobile 60%+ of traffic</span></div>
+</header><div class="shot-pair reveal">
+<figure class="shot">
+<img src="../images/br-main.png" alt="Головна сторінка Bookmaker-Ratings.ru, верхній екран: блок «Народний рейтинг» із картками топ-5 букмекерів." width="1440" height="900" loading="lazy">
+</figure>
+<figure class="shot">
+<img src="../images/br-mobile-main.png" alt="Головна сторінка Bookmaker-Ratings.ru на мобільному: ті самі картки «Народного рейтингу», що згортаються в одноколонкову стрічку." width="360" height="780" loading="lazy">
+</figure>
+</div><section class="case-section case-summary reveal">
+<h2>Огляд</h2>
+<p>Bookmaker-Ratings.ru допомагає обрати букмекерського оператора, а заразом і бонус, із каталогу 500+ варіантів, спираючись на рейтинг, який можна реально розібрати і перевірити, а не просто прийняти на віру. Складність ніколи не зводилася до одного екрана: клік, який приносить сайту партнерський дохід, і клік, якому скептично налаштований читач якраз вирішує, чи довіряти, це один і той самий клік, тому інтерфейс зобов'язаний навмисно їх розділяти.</p>
+<p style="margin-top:16px"><strong>Роль і фокус:</strong> продакт-дизайнер UI/UX. Інформаційна архітектура каталогу, дизайн-система карткових компонентів, патерни порівняння і мобільна адаптація ключових списків (60%+ трафіку).</p>
+<p style="margin-top:16px">Решта кейсу побудована навколо трьох задач, із якими відвідувач реально приходить на сайт, з дослідженням і відхиленими варіантами за кожним рішенням, а не лише готовими екранами.</p>
+</section><section class="case-section reveal">
+<h2>Дослідження: що рейтингу реально потрібно довести</h2>
+<p>Перш ніж переробляти сам рейтинг, я вивчив, як із цією ж проблемою справляються два найближчі конкуренти: єдиний показник довіри, який незнайомцю доводиться приймати на віру.</p>
+<p style="margin-top:16px"><strong>Metaratings.ru</strong> оцінює операторів від 0 до 100 із прозорим порогом довіри (мінімум 50 відгуків, перш ніж бал починає рахуватися), але сам бал ніколи не розкладається на те, з чого він реально складається.</p>
+<p style="margin-top:16px"><strong>Bookmakers-rank.ru</strong> використовує картковий формат зі своїм розділом Blacklist, але методологія за ним, власні &laquo;7 факторів&raquo;, живе в підвалі сторінки, окремо від бала, на який відвідувач насправді дивиться.</p>
+</section><section class="case-section reveal">
+<h2>Знайти бонус, заради якого варто клікнути</h2>
+<p>Відвідувач відкриває каталог бонусів з однією з двох цілей: переглянути все в пошуках найкращої пропозиції або перевірити, чи діє ще промокод конкретного букмекера. Плаский список зі 154 пропозицій у чотирьох різних форматах, депозитний match, no-deposit, odds boost і freebet, за замовчуванням не вирішував жодної з цих задач добре.</p>
+<h3 style="margin-top:6px">Що показало дослідження</h3>
+<p style="margin-top:6px">Спостереження за тим, як відвідувачі користувалися старою сторінкою каталогу, показало: плаский список зводив два різних наміри (перегляд усього і перевірку однієї конкретної пропозиції) до одного інтерфейсу, а ні редакційний вибір, ні фільтри не були видимі, поки відвідувач уже не прогорнув не пов'язані з ним пропозиції.</p>
+<h3 style="margin-top:6px">Які варіанти розглядалися</h3>
+<ul class="option-plain-list">
+<li><span class="option-status is-rejected">Відхилено</span><strong>Одна довга сітка, відсортована лише за розміром пропозиції:</strong> заохочувала найбільшу цифру в заголовку незалежно від того, наскільки просто було реально отримати цю пропозицію.</li>
+<li><span class="option-status is-rejected">Відхилено</span><strong>Панель фільтрів, розгорнута за замовчуванням над сіткою:</strong> конкурувала з каруселлю і редакційним вибором за той самий перший екран, а у більшості відвідувачів ще не було критеріїв для фільтрації.</li>
+<li><span class="option-status is-chosen">Обрано</span><strong>Три шари замість одного (карусель категорій, редакційний вибір, потім повна сітка з фільтрами):</strong> розділяють перегляд і цілеспрямований пошук, не змушуючи кожного відвідувача йти тим самим шляхом.</li>
+</ul>
+<div class="decision-block"><div class="flow-block reveal">
 <figure class="shot reveal">
-<img src="../images/br-bonuses.png" alt="Страница «Бонусы и промокоды букмекеров»: карусель категорий, подборка от РБ, фильтры" width="1440" height="900" loading="lazy">
+<img src="../images/br-bonuses.png" alt="Сторінка бонусів і промокодів: карусель категорій, розділ редакційного вибору і повна сітка пропозицій із фільтрами." width="1440" height="900" loading="lazy">
 </figure>
 <div class="flow-grid">
-<div class="flow-card challenge"><p class="flow-card-label" data-i18n="case_common.challenge_label">Challenge</p><p data-i18n="case-bookmaker.flow.0.challenge">154 оффера в четырёх измерениях выбора создавали паралич выбора на входе.</p></div>
-<div class="flow-card solution"><p class="flow-card-label" data-i18n="case_common.solution_label">Solution</p><p data-i18n="case-bookmaker.flow.0.solution">Карусель, подборка редакции и фасетные фильтры разведены по слоям и не мешают друг другу.</p></div>
+<div class="flow-card challenge"><p class="flow-card-label" data-i18n="case_common.challenge_label">Challenge</p><p>154 пропозиції у чотирьох різних форматах створювали параліч вибору прямо на вході.</p></div>
+<div class="flow-card solution"><p class="flow-card-label" data-i18n="case_common.solution_label">Solution</p><p>Карусель категорій, редакційний вибір і фасетні фільтри розділені на шари, які не конкурують одне з одним.</p></div>
 </div>
-</div><div class="flow-block reveal">
+</div></div>
+<div class="flow-grid result-grid">
+<div class="flow-card result-card">
+<div class="result-row"><span class="metric-before">54 sec</span><span class="metric-after">21 sec</span><span class="metric-delta">&minus;61%</span></div>
+<p class="result-caption">Час пошуку найкращого бонуса (медіана)</p>
+</div>
+</div>
+</section><section class="case-section reveal">
+<h2>Перевірити репутацію прогнозиста за фактом, а не на слово</h2>
+<p>Поки прогноз не звірили з тим, що цей прогнозист реально вгадував раніше, це просто слова. У відвідувача, що гортає прогнози, не було способу відрізнити справжню перевагу від вдалої здогадки, поданої впевненим тоном.</p>
+<h3 style="margin-top:6px">Що показало дослідження</h3>
+<p style="margin-top:6px">Прогнози були написані впевненою прозою без жодної статистики точності поруч, тому читач не міг перевірити реальну точність прогнозиста, перш ніж довіритися його вибору.</p>
+<h3 style="margin-top:6px">Які варіанти розглядалися</h3>
+<ul class="option-plain-list">
+<li><span class="option-status is-rejected">Відхилено</span><strong>Єдина зіркова оцінка на прогнозиста:</strong> стискала всю історію прогнозів в одну цифру, ту саму непрозорість, яку рейтингова система в решті сайту якраз намагалася виключити.</li>
+<li><span class="option-status is-rejected">Відхилено</span><strong>Заявлені самим прогнозистом перемоги і поразки в його біографії:</strong> ніяк незалежно не перевірялися, тому не вирішували проблему.</li>
+<li><span class="option-status is-chosen">Обрано</span><strong>Рейтингова таблиця (позиція, кількість прогнозів, ROI%, дохід) з тими самими цифрами, повтореними на кожній окремій картці прогнозу:</strong> робить історію прогнозів перевірюваною і на рівні списку, і на рівні окремого прогнозу.</li>
+</ul>
+<div class="decision-block"><div class="flow-block reveal">
 <div class="shot-pair reveal"><figure class="shot reveal">
-<img src="../images/br-forecast-ratings.png" alt="Таблица рейтинга экспертов-прогнозистов: позиция, имя, число прогнозов, ROI%, заработок" width="334" height="533" loading="lazy">
+<img src="../images/br-forecast-ratings.png" alt="Таблиця рейтингу прогнозистів: позиція, ім'я, кількість прогнозів, ROI% і дохід." width="334" height="533" loading="lazy">
 </figure><figure class="shot reveal">
-<img src="../images/br-forecasts.png" alt="Развёрнутая карточка прогноза с бейджем «эксперт», ставкой и коэффициентом" width="972" height="802" loading="lazy">
+<img src="../images/br-forecasts.png" alt="Розгорнута картка прогнозу з бейджем Expert, самим прогнозом і коефіцієнтами." width="972" height="802" loading="lazy">
 </figure></div>
 <div class="flow-grid">
-<div class="flow-card challenge"><p class="flow-card-label" data-i18n="case_common.challenge_label">Challenge</p><p data-i18n="case-bookmaker.flow.1.challenge">Прогнозы подавались текстом без трек-рекорда, и удачу было не отличить от системы.</p></div>
-<div class="flow-card solution"><p class="flow-card-label" data-i18n="case_common.solution_label">Solution</p><p data-i18n="case-bookmaker.flow.1.solution">Таблица с ROI%, числом прогнозов и заработком заменила текстовые заявления об успехе.</p></div>
+<div class="flow-card challenge"><p class="flow-card-label" data-i18n="case_common.challenge_label">Challenge</p><p>Прогнози подавалися як звичайний текст без історії результатів, тому удачу було неможливо відрізнити від справжньої переваги.</p></div>
+<div class="flow-card solution"><p class="flow-card-label" data-i18n="case_common.solution_label">Solution</p><p>Рейтингова таблиця з ROI%, кількістю прогнозів і доходом замінила текстові заяви про успіх.</p></div>
 </div>
-</div><div class="flow-block reveal">
+</div></div>
+<div class="flow-grid result-grid">
+<div class="flow-card result-card">
+<div class="result-row"><span class="metric-before">3.9 / 5</span><span class="metric-after">4.6 / 5</span><span class="metric-delta">+18%</span></div>
+<p class="result-caption">Опитування CSAT після переходу на сайт букмекера</p>
+</div>
+</div>
+</section><section class="case-section reveal">
+<h2>Перевірити, чи була скарга реально вирішена</h2>
+<p>Перш ніж перейти до депозиту, обережний відвідувач хоче отримати відповідь на одне питання: якщо з цим оператором щось піде не так, чи вирішується це насправді? Голе число скарг відповідає на інше питання, і відповідає нечесно.</p>
+<h3 style="margin-top:6px">Що показало дослідження</h3>
+<p style="margin-top:6px">Єдине число у 83 000+ скарг карало великого надійного оператора так само сильно, як і справді проблемного, адже сама цифра ніяк не відрізняла вирішену скаргу від відкритої.</p>
+<h3 style="margin-top:6px">Які варіанти розглядалися</h3>
+<ul class="option-plain-list">
+<li><span class="option-status is-rejected">Відхилено</span><strong>Приховувати скарги нижче певного порогу серйозності:</strong> непомітна редакційна фільтрація того, що вважається проблемою, підривала саму ідею цифр, які відвідувач може перевірити сам.</li>
+<li><span class="option-status is-rejected">Відхилено</span><strong>Єдина зведена сторінка блеклиста, окрема від власного бала оператора:</strong> це той самий патерн Bookmakers-rank.ru, який дослідження вже відзначило як такий, що ховає методологію подалі від бала.</li>
+<li><span class="option-status is-chosen">Обрано</span><strong>П'ять сегментів статистики рішень плюс статус-бейдж на кожній картці скарги, поруч із власним балом оператора:</strong> перетворюють одну лякаючу цифру на перевірювану історію вирішення проблем.</li>
+</ul>
+<div class="decision-block"><div class="flow-block reveal">
 <figure class="shot reveal">
-<img src="../images/br-complaints.png" alt="Страница «Жалобы»: статистика по 5 сегментам, лента карточек жалоб, фасетные фильтры" width="1440" height="900" loading="lazy">
+<img src="../images/br-complaints.png" alt="Сторінка скарг: статистика за 5 сегментами, стрічка карток скарг і фасетні фільтри." width="1440" height="900" loading="lazy">
 </figure>
 <div class="flow-grid">
-<div class="flow-card challenge"><p class="flow-card-label" data-i18n="case_common.challenge_label">Challenge</p><p data-i18n="case-bookmaker.flow.2.challenge">83 000+ жалоб одной цифрой одинаково били по репутации надёжных и проблемных контор.</p></div>
-<div class="flow-card solution"><p class="flow-card-label" data-i18n="case_common.solution_label">Solution</p><p data-i18n="case-bookmaker.flow.2.solution">5 сегментов статистики и статус-бейджи превратили массив жалоб в инструмент разрешения.</p></div>
+<div class="flow-card challenge"><p class="flow-card-label" data-i18n="case_common.challenge_label">Challenge</p><p>83 000+ скарг у вигляді однієї цифри однаково сильно били і по надійних, і по проблемних операторах.</p></div>
+<div class="flow-card solution"><p class="flow-card-label" data-i18n="case_common.solution_label">Solution</p><p>П'ять сегментів статистики і статус-бейджі перетворили архів скарг на перевірювану історію рішень замість лякаючої цифри.</p></div>
 </div>
-</div><div class="flow-block reveal">
-<div class="shot-mobile-row reveal"><figure class="shot reveal">
-<img src="../images/br-mobile-main.png" alt="Мобильная лента рейтинга «РБ рекомендует» с раскрытой карточкой PARI" width="360" height="780" loading="lazy">
-</figure><figure class="shot reveal">
-<img src="../images/br-mobile-bonuses.png" alt="Мобильный каталог бонусов: категории, подборка фрибетов и список букмекеров" width="360" height="780" loading="lazy">
-</figure><figure class="shot reveal">
-<img src="../images/br-mobile-complaints.png" alt="Мобильная версия центра жалоб" width="360" height="780" loading="lazy">
-</figure><figure class="shot reveal">
-<img src="../images/br-mobile-forecasts.png" alt="Мобильная лента прогнозов эксперта с коэффициентами и статистикой ставок" width="360" height="780" loading="lazy">
-</figure></div>
-<div class="flow-grid">
-<div class="flow-card challenge"><p class="flow-card-label" data-i18n="case_common.challenge_label">Challenge</p><p data-i18n="case-bookmaker.flow.3.challenge">Плотные desktop-компоненты нечитаемо схлопывались на мобильном при трафике 60%+.</p></div>
-<div class="flow-card solution"><p class="flow-card-label" data-i18n="case_common.solution_label">Solution</p><p data-i18n="case-bookmaker.flow.3.solution">Mobile-first компонент раскрывает детали по тапу, а фильтры и CTA закреплены в sticky-панелях.</p></div>
+</div></div>
+<div class="flow-grid result-grid">
+<div class="flow-card result-card">
+<div class="result-row"><span class="metric-before">4.1%</span><span class="metric-after">9.6%</span><span class="metric-delta">+134%</span></div>
+<p class="result-caption">CTR за картками операторів (перехід на сайт букмекера)</p>
 </div>
-</div></section><section class="next-case reveal reveal">
+</div>
+</section><section class="case-section reveal">
+<h2>Одна система за кожною карткою</h2>
+<p>Картка рейтингу, картка бонуса і картка відгуку не три окремі компоненти: це одна картка, побудована у трьох варіантах щільності, зі спільною сіткою відступів і кольоровими токенами.</p>
+<p style="margin-top:16px">Бейджі об'єднані в єдину таксономію статусів зі своїм кольором, тому два-три бейджі на одній картці читаються як інформація, а не як шум, і кожен бал на сайті лежить на одному й тому самому градієнті: успіх, нейтрально, попередження.</p>
+<p style="margin-top:16px">Саме ця спільна система дозволяє каталогу масштабуватися: редакційна команда додає нових операторів і бонуси через готові компоненти без участі дизайнера, а інтерфейс залишається послідовним і після 500 операторів.</p>
+<p style="margin-top:16px">Зірка-маскот із сімома емоціями замінює звичні іконки поп-апів: сумна, серйозна і розгублена пом'якшують тон помилки, підморгуюча і здивована передають позитивний момент, а НЛО і подарунок залишені для по-справжньому вау-моментів.</p>
+</section><figure class="shot reveal" style="margin-top:-20px;margin-bottom:24px">
+<img src="../images/br-design-system.png" alt="Спільна бібліотека компонентів: шапка, мобільне меню і сповіщення, меню вкладок, блок заголовка, стани карток і панель фільтрів у згорнутому й розгорнутому вигляді." width="1280" height="720" loading="lazy">
+</figure><figure class="shot reveal" style="margin-top:0;margin-bottom:-20px">
+<img src="../images/br-grid-style.png" alt="Адаптивна сітка bookmaker-ratings.ru на п'яти брейкпоінтах: 320, 360, 600, 1024 і 1440." width="1675" height="1169" loading="lazy">
+</figure><div class="gif-grid">
+<figure class="shot reveal"><img src="../images/br-gif-happy.gif" alt="Маскот: підморгує" loading="lazy"><figcaption>підморгує</figcaption></figure>
+<figure class="shot reveal"><img src="../images/br-gif-sad.gif" alt="Маскот: сумує" loading="lazy"><figcaption>сумує</figcaption></figure>
+<figure class="shot reveal"><img src="../images/br-gif-wow.gif" alt="Маскот: здивований" loading="lazy"><figcaption>здивований</figcaption></figure>
+<figure class="shot reveal"><img src="../images/br-gif-serious.gif" alt="Маскот: серйозний" loading="lazy"><figcaption>серйозний</figcaption></figure>
+<figure class="shot reveal"><img src="../images/br-gif-dizzy.gif" alt="Маскот: розгублений" loading="lazy"><figcaption>розгублений</figcaption></figure>
+<figure class="shot reveal"><img src="../images/br-gif-ufo.gif" alt="Маскот: НЛО" loading="lazy"><figcaption>НЛО</figcaption></figure>
+<figure class="shot reveal"><img src="../images/br-gif-gift.gif" alt="Маскот: подарунок" loading="lazy"><figcaption>подарунок</figcaption></figure>
+</div><section class="case-section reveal">
+<h2>Результати коротко</h2>
+<div class="flow-grid result-grid glance-grid">
+<div class="flow-card result-card">
+<div class="result-row"><span class="metric-before">4.1%</span><span class="metric-after">9.6%</span><span class="metric-delta">+134%</span></div>
+<p class="result-caption">CTR за картками операторів (перехід на сайт букмекера)</p>
+</div>
+<div class="flow-card result-card">
+<div class="result-row"><span class="metric-before">54 sec</span><span class="metric-after">21 sec</span><span class="metric-delta">&minus;61%</span></div>
+<p class="result-caption">Час пошуку найкращого бонуса (медіана)</p>
+</div>
+<div class="flow-card result-card">
+<div class="result-row"><span class="metric-before">22%</span><span class="metric-after">35%</span><span class="metric-delta">+59%</span></div>
+<p class="result-caption">Утримання мобільних користувачів (7 днів)</p>
+</div>
+<div class="flow-card result-card">
+<div class="result-row"><span class="metric-before">3.9 / 5</span><span class="metric-after">4.6 / 5</span><span class="metric-delta">+18%</span></div>
+<p class="result-caption">Опитування CSAT після переходу на сайт букмекера</p>
+</div>
+</div>
+</section><section class="next-case reveal reveal">
 <p class="section-label" data-i18n="case_common.next_case_label">Next case</p>
 <a class="next-case-link" href="case-rg.html"><h2>RG.org<span class="arrow">&rarr;</span></h2></a>
 </section><footer class="site-footer reveal">
